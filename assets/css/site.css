@@ -1,39 +1,45 @@
 * { box-sizing:border-box }
-body { margin:0; font:17px/1.5 "Segoe UI",Arial,sans-serif; color:#123931; background:white }
+body { margin:0; font:17px/1.5 "Segoe UI",Arial,sans-serif; color:#102e50; background:white }
 .wrap { width:min(1100px,90%); margin:auto }
 a { color:inherit; text-decoration:none }
-a:focus-visible { outline:3px solid #00765a; outline-offset:3px }
-header { border-bottom:1px solid #e1ebe6 }
+a:focus-visible { outline:3px solid #005abb; outline-offset:3px }
+header { border-bottom:1px solid #dde8f4 }
 header .wrap,.role,.home,.back,.topics a { display:flex; align-items:center; gap:10px }
 header .wrap { height:76px; justify-content:space-between }
-.brand { font:bold 26px Arial,sans-serif; letter-spacing:-1px; color:#007657 }
-.brand span { font:500 19px "Segoe UI",sans-serif; letter-spacing:0; color:#123931 }
-.hero { display:flex; align-items:center; justify-content:space-between; margin:56px 0 40px }
+.brand { font:bold 26px Arial,sans-serif; letter-spacing:-1px; color:#005bbd }
+.brand span { font:500 19px "Segoe UI",sans-serif; letter-spacing:0; color:#102e50 }
+.hero { display:flex; align-items:center; justify-content:space-between; margin:38px 0 32px }
+.hero p { max-width:46ch }
+.contact { display:flex; align-items:center; justify-content:space-between; gap:18px; background:#edf6ff; border-radius:20px; padding:24px 30px; margin-top:24px }
+.contact h2 { font-size:22px }
+.contact p { margin-top:6px; font-size:17px }
+.contact a { display:flex; align-items:center; justify-content:center; gap:10px; flex:none; min-height:52px; padding:12px 20px; background:#005bbd; color:white; font-weight:600; border-radius:12px }
+.contact a:hover { background:#004793 }
 img { max-width:100%; height:auto }
 .hero img { width:41% }
 h1,h2,p { margin:0 }
 h1 { font-size:clamp(36px,5vw,66px); line-height:1.06; letter-spacing:-.045em }
-p,.cards a { color:#506862 }
+p,.cards a { color:#465e78 }
 p { margin-top:16px; font-size:19px }
 .cards,.topics { display:grid; gap:20px; grid-template-columns:repeat(3,1fr) }
-.cards a,.topics a { border:1px solid #d3e2db; border-radius:20px; padding:30px; box-shadow:0 5px 14px #193e3109; position:relative }
-.cards a:hover,.topics a:hover { border-color:#008361; background:#f6fcf9 }
+.cards a,.topics a { border:1px solid #d3e1f1; border-radius:20px; padding:30px; box-shadow:0 5px 14px #1237630b; position:relative }
+.cards a:hover,.topics a:hover { border-color:#0069ce; background:#f5faff }
 svg { width:24px; height:24px; flex:none }
-.icon { display:grid; place-items:center; width:62px; height:62px; border-radius:18px; background:#e1f6eb; color:#007858; flex:none }
+.icon { display:grid; place-items:center; width:62px; height:62px; border-radius:18px; background:#e5f2ff; color:#005dbb; flex:none }
 .icon svg { width:34px; height:34px }
-h2 { color:#123931; font-size:27px; letter-spacing:-.03em; line-height:1.2 }
+h2 { color:#102e50; font-size:27px; letter-spacing:-.03em; line-height:1.2 }
 .cards h2 { margin:30px 0 8px }
-.cards a>svg { position:absolute; top:48px; right:28px; color:#007858 }
-footer.wrap { border-top:1px solid #dce7e2; margin-top:70px; padding:22px 0; font-size:14px; color:#526a62 }
-.home,.back { min-height:48px; width:fit-content; color:#007451; font-weight:600 }
+.cards a>svg { position:absolute; top:48px; right:28px; color:#005dbb }
+footer.wrap { border-top:1px solid #dce7f2; margin-top:36px; padding:22px 0; font-size:14px; color:#506581 }
+.home,.back { min-height:48px; width:fit-content; color:#005bbd; font-weight:600 }
 .back { margin-top:18px }
 .back:hover,.home:hover { text-decoration:underline }
 .role { margin:28px 0; gap:18px }
 .role h1 { font-size:clamp(30px,5vw,48px) }
 .topics { grid-template-columns:repeat(2,1fr) }
 .topics a { padding:22px; justify-content:space-between; font-weight:600 }
-.topics svg { color:#007858 }
-.detail { display:none; background:#f1faf5; padding:24px; border-radius:18px; margin-top:24px; overflow-wrap:anywhere }
+.topics svg { color:#005dbb }
+.detail { display:none; background:#eff7ff; padding:24px; border-radius:18px; margin-top:24px; overflow-wrap:anywhere }
 .detail:target { display:block }
 main:has(.detail:target) .topics { display:none }
 @media(max-width:850px){
@@ -42,6 +48,8 @@ main:has(.detail:target) .topics { display:none }
  .cards,.topics { gap:12px }
 }
 @media(max-width:700px){
+ .contact { flex-direction:column; align-items:stretch; padding:18px; margin-top:16px; gap:14px }
+ .contact p { font-size:16px }
  header .wrap { height:62px }
  .brand { font-size:22px }
  .brand span { font-size:16px }
