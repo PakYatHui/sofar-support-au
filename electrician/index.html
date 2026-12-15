@@ -6,12 +6,36 @@
   <title>Electrician | SOFAR Australia</title>
   <link rel="icon" href="../assets/icons/sun.svg">
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/electrician.css">
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="../">SOFAR <span>Australia</span></a><a class="home" href="../"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7"/></svg>Home</a></div></header>
 <main class="wrap">
   <a class="back" href="../"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back</a>
   <div class="role"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17v-2a9 9 0 0 1 6-8.5M15 6.5a9 9 0 0 1 6 8.5v2M9 12V5h6v7M2 17h20v3H2z"/></svg></span><h1>Electrician</h1></div>
+  <section class="finder">
+    <label for="model">Find your inverter</label>
+    <input type="search" id="model" placeholder="Model or series, e.g. ESI 5K-S1-A" autocomplete="off">
+    <nav class="products" aria-label="Inverter series">
+      <a href="./powerall/" data-models="3K-S1 3.68K-S1 4K-S1 4.6K-S1 5K-S1 5K-S1-A 6K-S1">
+        <span>PowerAll · Single phase</span>
+        <strong>ESI 3–6K-S1</strong>
+        <span>View product →</span>
+      </a>
+      <a href="./hyd/" data-models="5KTL-3PH 6KTL-3PH 8KTL-3PH 10KTL-3PH 10KTL-3PH-A 15KTL-3PH 20KTL-3PH">
+        <span>HYD + BTS · Three phase</span>
+        <strong>HYD 5–20KTL-3PH</strong>
+        <span>View product →</span>
+      </a>
+      <a href="./esi-t1/" data-models="5K-T1 6.5K-T1 8K-T1 9.9K-T1-A 9.99K-T1-A 10K-T1 12K-T1">
+        <span>ESI T1 · Three phase</span>
+        <strong>ESI 5–12K-T1</strong>
+        <span>View product →</span>
+      </a>
+    </nav>
+    <p id="matches" role="status"></p>
+    <h2>Browse by task</h2>
+  </section>
   <nav class="topics" aria-label="Electrician topics">
     <a href="#commissioning">Commissioning<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     <a href="#troubleshooting">Troubleshooting<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
@@ -20,24 +44,89 @@
   </nav>
   <section class="detail" id="commissioning" tabindex="-1">
     <h2>Commissioning</h2>
-    <p>Support information for this topic is coming soon.</p>
+    <nav class="products" aria-label="Select a model">
+      <a href="./powerall/#commissioning" data-models="3K-S1 3.68K-S1 4K-S1 4.6K-S1 5K-S1 5K-S1-A 6K-S1">
+        <span>PowerAll · Single phase</span>
+        <strong>ESI 3–6K-S1</strong>
+        <span>Open guide →</span>
+      </a>
+      <a href="./hyd/#commissioning" data-models="5KTL-3PH 6KTL-3PH 8KTL-3PH 10KTL-3PH 10KTL-3PH-A 15KTL-3PH 20KTL-3PH">
+        <span>HYD + BTS · Three phase</span>
+        <strong>HYD 5–20KTL-3PH</strong>
+        <span>Open guide →</span>
+      </a>
+      <a href="./esi-t1/#commissioning" data-models="5K-T1 6.5K-T1 8K-T1 9.9K-T1-A 9.99K-T1-A 10K-T1 12K-T1">
+        <span>ESI T1 · Three phase</span>
+        <strong>ESI 5–12K-T1</strong>
+        <span>Open guide →</span>
+      </a>
+    </nav>
     <a class="back" href="./">Back to Electrician topics</a>
   </section>
   <section class="detail" id="troubleshooting" tabindex="-1">
     <h2>Troubleshooting</h2>
-    <p>Support information for this topic is coming soon.</p>
+    <nav class="products" aria-label="Select a model">
+      <a href="./powerall/#troubleshooting" data-models="3K-S1 3.68K-S1 4K-S1 4.6K-S1 5K-S1 5K-S1-A 6K-S1">
+        <span>PowerAll · Single phase</span>
+        <strong>ESI 3–6K-S1</strong>
+        <span>Open guide →</span>
+      </a>
+      <a href="./hyd/#troubleshooting" data-models="5KTL-3PH 6KTL-3PH 8KTL-3PH 10KTL-3PH 10KTL-3PH-A 15KTL-3PH 20KTL-3PH">
+        <span>HYD + BTS · Three phase</span>
+        <strong>HYD 5–20KTL-3PH</strong>
+        <span>Open guide →</span>
+      </a>
+      <a href="./esi-t1/#troubleshooting" data-models="5K-T1 6.5K-T1 8K-T1 9.9K-T1-A 9.99K-T1-A 10K-T1 12K-T1">
+        <span>ESI T1 · Three phase</span>
+        <strong>ESI 5–12K-T1</strong>
+        <span>Open guide →</span>
+      </a>
+    </nav>
     <a class="back" href="./">Back to Electrician topics</a>
   </section>
   <section class="detail" id="wiring-diagrams" tabindex="-1">
     <h2>Wiring Diagrams</h2>
-    <p>Support information for this topic is coming soon.</p>
+    <nav class="products" aria-label="Select a model">
+      <a href="./powerall/#wiring-diagrams" data-models="3K-S1 3.68K-S1 4K-S1 4.6K-S1 5K-S1 5K-S1-A 6K-S1">
+        <span>PowerAll · Single phase</span>
+        <strong>ESI 3–6K-S1</strong>
+        <span>Open guide →</span>
+      </a>
+      <a href="./hyd/#wiring-diagrams" data-models="5KTL-3PH 6KTL-3PH 8KTL-3PH 10KTL-3PH 10KTL-3PH-A 15KTL-3PH 20KTL-3PH">
+        <span>HYD + BTS · Three phase</span>
+        <strong>HYD 5–20KTL-3PH</strong>
+        <span>Open guide →</span>
+      </a>
+      <a href="./esi-t1/#wiring-diagrams" data-models="5K-T1 6.5K-T1 8K-T1 9.9K-T1-A 9.99K-T1-A 10K-T1 12K-T1">
+        <span>ESI T1 · Three phase</span>
+        <strong>ESI 5–12K-T1</strong>
+        <span>Open guide →</span>
+      </a>
+    </nav>
     <a class="back" href="./">Back to Electrician topics</a>
   </section>
   <section class="detail" id="firmware" tabindex="-1">
     <h2>Firmware</h2>
-    <p>Support information for this topic is coming soon.</p>
+    <nav class="products" aria-label="Select a model">
+      <a href="./powerall/#firmware" data-models="3K-S1 3.68K-S1 4K-S1 4.6K-S1 5K-S1 5K-S1-A 6K-S1">
+        <span>PowerAll · Single phase</span>
+        <strong>ESI 3–6K-S1</strong>
+        <span>Open guide →</span>
+      </a>
+      <a href="./hyd/#firmware" data-models="5KTL-3PH 6KTL-3PH 8KTL-3PH 10KTL-3PH 10KTL-3PH-A 15KTL-3PH 20KTL-3PH">
+        <span>HYD + BTS · Three phase</span>
+        <strong>HYD 5–20KTL-3PH</strong>
+        <span>Open guide →</span>
+      </a>
+      <a href="./esi-t1/#firmware" data-models="5K-T1 6.5K-T1 8K-T1 9.9K-T1-A 9.99K-T1-A 10K-T1 12K-T1">
+        <span>ESI T1 · Three phase</span>
+        <strong>ESI 5–12K-T1</strong>
+        <span>Open guide →</span>
+      </a>
+    </nav>
     <a class="back" href="./">Back to Electrician topics</a>
   </section>
+  <script src="../assets/js/find-model.js"></script>
   <script src="../assets/js/topic.js"></script>
 </main>
 <footer class="wrap">SOFAR Australia &nbsp; / &nbsp; Technical Support Centre</footer>

@@ -1,0 +1,49 @@
+main:has(.detail:target) .finder { display:none }
+.finder label, .finder h2 { display:block; font-size:22px; font-weight:650; margin-bottom:14px }
+.finder input { width:100%; border:1px solid #9fb8d4; border-radius:12px; font:inherit; color:inherit; padding:14px; background:#f7fbff }
+.finder h2 { margin-top:34px }
+#matches:empty { display:none }
+.products, .drawings {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));
+  gap:16px; margin-top:18px;
+}
+.products a, figure {
+  background:white; border:1px solid #ccdef2; border-radius:16px;
+  margin:0; padding:20px; box-shadow:0 5px 14px #1237630b;
+}
+.products a:hover, figure:hover { border-color:#005bbd }
+.products span, .intro span, figure span { font-size:16px; color:#465e78 }
+.products strong, figure strong { display:block; font-size:22px; margin:5px 0 12px }
+.products span:last-child { color:#005bbd; font-weight:600 }
+.guide { max-width:980px; overflow-wrap:anywhere }
+.intro { background:#edf6ff; padding:clamp(18px,4vw,36px); border-radius:18px; margin-top:14px }
+.intro h1 { font-size:clamp(28px,5vw,50px); margin:8px 0 }
+.intro p { margin:6px 0 12px }
+.intro a, .guide section a { color:#0057ae; text-decoration:underline; text-underline-offset:3px }
+.jump { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 }
+.jump a { display:grid; place-items:center; border:1px solid #c6dcf5; border-radius:10px; padding:10px 14px; min-height:48px; color:#005bbd; font-weight:600 }
+.jump a:hover, summary:hover { background:#edf6ff }
+.guide section { padding:26px 0; border-bottom:1px solid #dde8f4; scroll-margin-top:10px }
+.guide section p, .guide li { font-size:17px; line-height:1.65 }
+.guide ol { padding-left:24px; margin-bottom:0 }
+.guide li { padding-left:6px; margin-top:14px }
+.guide li::marker { color:#005bbd; font-weight:700 }
+.guide figure>a { display:block; text-decoration:none; cursor:zoom-in }
+figure strong { font-size:18px; margin:0 }
+figure img { display:block; width:100%; margin:10px 0 }
+figcaption a { display:block; padding:10px 0 }
+details { border-top:1px solid #dde8f4 }
+details:first-of-type { margin-top:20px }
+summary { padding:16px 4px; font-weight:600; color:#005bbd; cursor:pointer }
+summary:hover { background:#edf6ff }
+details p { margin:0 0 20px }
+@media(max-width:700px) {
+  .jump { display:grid; grid-template-columns:1fr 1fr }
+  .jump a { text-align:center; padding:10px 2px; font-size:15px }
+  .guide section { padding:20px 0 }
+  .guide section h2 { font-size:24px }
+  .products { gap:10px }
+  .products a { padding:14px 16px }
+  .products strong { margin:2px 0 }
+  .finder input { font-size:16px }
+}

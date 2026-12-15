@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HYD 5–20KTL-3PH | SOFAR Australia</title>
+  <link rel="icon" href="../../assets/icons/sun.svg">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/electrician.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="../../">SOFAR <span>Australia</span></a>
+  <a class="home" href="../../">Home</a>
+</div></header>
+<main class="wrap guide">
+  <a class="back" href="../">← Back to products</a>
+  <div class="intro">
+    <span>HYD + BTS · Three phase</span>
+    <h1>HYD 5–20KTL-3PH</h1>
+    <p>Single inverter · For licensed electricians</p>
+    <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf">SOFAR user manual · 12 March 2026 (PDF)</a>
+  </div>
+  <nav class="jump" aria-label="Guide sections">
+    <a href="#commissioning">Commissioning</a>
+    <a href="#wiring-diagrams">Wiring diagrams</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#firmware">Firmware details</a>
+  </nav>
+  <section id="commissioning">
+    <h2>Commissioning</h2>
+    <ol>
+      <li><strong>Confirm the installation.</strong> Match the full model and meter arrangement to the <a href="#wiring-diagrams">wiring diagrams</a>. Complete the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=82">pre-start checks · PDF p. 82</a> before energising.</li>
+      <li><strong>Follow the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=83">start-up sequence · PDF p. 83</a>.</strong> Match the configured PV and battery inputs to the site design. Record which battery channels are in use.</li>
+      <li><strong>Verify operation.</strong> Use the display to compare PV, grid and battery readings. Check Bat1 and Bat2 information against the installed channels. <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=90">Display guide · PDF p. 90</a></li>
+      <li><strong>Record the result.</strong> Check the current and historical events in the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=105">Event List · PDF p. 105</a>. Save the status, time and any active code before handover.</li>
+    </ol>
+  </section>
+  <section id="wiring-diagrams">
+    <h2>Wiring diagrams</h2>
+    <p>Choose the installed metering arrangement. Tap a sheet to open the full image and zoom in.</p>
+    <div class="drawings">
+      <figure>
+        <a href="../../assets/images/hyd-ct.png">
+          <strong>CTs only</strong>
+          <span>System A · Figure 5-1</span>
+          <img src="../../assets/images/hyd-ct.png" alt="HYD 5–20KTL-3PH CTs only wiring diagram" width="1481" height="2100">
+        </a>
+        <figcaption><a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=44">SOFAR manual · PDF p. 44</a></figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/images/hyd-combined.png">
+          <strong>Meter with CTs</strong>
+          <span>System B · Figure 5-2</span>
+          <img src="../../assets/images/hyd-combined.png" alt="HYD 5–20KTL-3PH Meter with CTs wiring diagram" width="1481" height="2100">
+        </a>
+        <figcaption><a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=45">SOFAR manual · PDF p. 45</a></figcaption>
+      </figure>
+      <figure>
+        <a href="../../assets/images/hyd-meter.png">
+          <strong>Direct-connected meter</strong>
+          <span>System C · Figure 5-3</span>
+          <img src="../../assets/images/hyd-meter.png" alt="HYD 5–20KTL-3PH Direct-connected meter wiring diagram" width="1481" height="2100">
+        </a>
+        <figcaption><a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=46">SOFAR manual · PDF p. 46</a></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <p>Open the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=105">Event List · PDF p. 105</a> and match the complete message. Select the symptom or code below.</p>
+    <details>
+      <summary>No live data in the app</summary>
+      <p>Compare the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=90">inverter display · PDF p. 90</a> with the app timestamp. If local readings are current, confirm that the correct plant and logger are linked. Check the logger’s network status. If local values are also missing, record the affected channels and active events.</p>
+    </details>
+    <details>
+      <summary>001 · Grid overvoltage</summary>
+      <p>Record the grid voltage shown, the event time and whether it repeats. Check the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=109">grid fault table · PDF p. 109</a>. Refer recurring events to technical support with the readings and site details.</p>
+    </details>
+    <details>
+      <summary>045 · CT fault</summary>
+      <p>Identify the installed CT arrangement and compare it with the <a href="#wiring-diagrams">matching drawing</a>. Check the exact event against the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=111">CT fault entry · PDF p. 111</a>. If the installation differs, confirm the design with support before changing connections.</p>
+    </details>
+    <details>
+      <summary>105 · Meter communication</summary>
+      <p>Confirm which meter is installed. Check whether the meter has readings and whether the inverter reports them. Compare the configured meter type with the site design. <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=115">Meter fault entry · PDF p. 115</a></p>
+    </details>
+    <details>
+      <summary>182 · BMS Short</summary>
+      <p>If the message says BMS Short, stop commissioning and contact SOFAR with the battery model, exact alarm and event time. <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=119">Battery alarm table · PDF p. 119</a></p>
+    </details>
+  </section>
+  <section id="firmware">
+    <h2>Firmware details</h2>
+    <p>Open <a href="https://www.sofarsolar.com/upload/file/20260316/1773653986593004965.pdf#page=104">System Information · PDF p. 104</a> and record the inverter software version and full model. Include a photo of the version screen when requesting an update from SOFAR.</p>
+  </section>
+  <aside class="contact">
+    <div><h2>Need help on site?</h2><p>Have the model, serial number, event photo and time ready when you call during support hours.</p></div>
+    <a href="tel:1300176327">Call 1300 176 327</a>
+  </aside>
+  <a class="back" href="../">← Back to products</a>
+</main>
+<footer class="wrap">SOFAR Australia &nbsp; / &nbsp; Technical Support Centre</footer>
+</body>
+</html>
