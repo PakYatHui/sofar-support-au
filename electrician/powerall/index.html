@@ -7,14 +7,15 @@
   <link rel="icon" href="../../assets/icons/sun.svg">
   <link rel="stylesheet" href="../../assets/css/site.css">
   <link rel="stylesheet" href="../../assets/css/electrician.css">
+  <link rel="stylesheet" href="../../assets/css/powerall.css">
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="../../">SOFAR <span>Australia</span></a>
-  <a class="home" href="../../">Home</a>
+  <a class="brand" href="../../index.html">SOFAR <span>Australia</span></a>
+  <a class="home" href="../../index.html">Home</a>
 </div></header>
 <main class="wrap guide">
-  <a class="back" href="../">← Back to products</a>
+  <a class="back" href="../index.html">← Back to products</a>
   <div class="intro">
     <span>PowerAll · Single phase</span>
     <h1>ESI 3–6K-S1</h1>
@@ -22,49 +23,260 @@
     <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf">SOFAR user manual · 12 March 2026 (PDF)</a>
   </div>
   <nav class="jump" aria-label="Guide sections">
-    <a href="#commissioning">Commissioning</a>
     <a href="#wiring-diagrams">Wiring diagrams</a>
+    <a href="#commissioning">Commissioning</a>
     <a href="#troubleshooting">Troubleshooting</a>
-    <a href="#firmware">Firmware details</a>
+    <a href="#alerts">Alert codes</a>
   </nav>
-  <section id="commissioning">
-    <h2>Commissioning</h2>
-    <ol>
-      <li><strong>Confirm the installation.</strong> Match the full model and meter arrangement to the <a href="#wiring-diagrams">wiring diagrams</a>. Complete the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=63">pre-start checks · PDF p. 63</a> before energising.</li>
-      <li><strong>Follow the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=63">start-up sequence · PDF p. 63</a>.</strong> Check the time and country settings against the approved site details. Record any setup prompt still on screen.</li>
-      <li><strong>Verify operation.</strong> Read the main display and compare the battery state and PV power with Battery Info and PV data. <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=68">Display guide · PDF p. 68</a></li>
-      <li><strong>Record the result.</strong> Check the current and historical events in the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=84">Event List · PDF p. 84</a>. Save the status, time and any active code before handover.</li>
-    </ol>
+  <div id="steps">
+  <section id="wiring-diagrams" data-group="wiring-diagrams" data-parent="" hidden>
+    <h2 tabindex="-1">How is the solar connected?</h2>
+    <nav class="choices">
+      <a href="#dc">DC coupled · PV directly to ESI</a>
+      <a href="#ac">AC coupled · Separate PV inverter</a>
+    </nav>
   </section>
-  <section id="wiring-diagrams">
-    <h2>Wiring diagrams</h2>
-    <p>Tap a sheet to open the full image and zoom in.</p>
-    <div class="drawings">
-      <figure>
-        <a href="../../assets/images/s1-au.png">
-          <strong>Australian system layout</strong>
-          <span>System 2 · Figure 4-37</span>
-          <img src="../../assets/images/s1-au.png" alt="ESI 3–6K-S1 Australian system layout wiring diagram" width="1481" height="2100">
-        </a>
-        <figcaption><a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=61">SOFAR manual · PDF p. 61</a></figcaption>
-      </figure>
-      <figure>
-        <a href="../../assets/images/s1-meter.png">
-          <strong>Smart meter / CT</strong>
-          <span>Figure 4-33 · Upper diagram</span>
-          <img src="../../assets/images/s1-meter.png" alt="ESI 3–6K-S1 Smart meter / CT wiring diagram" width="1481" height="2100">
-        </a>
-        <figcaption><a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=58">SOFAR manual · PDF p. 58</a></figcaption>
-      </figure>
-    </div>
+  <section id="ac" data-group="wiring-diagrams" data-parent="wiring-diagrams" hidden>
+    <h2 tabindex="-1">Which AC metering setup?</h2>
+    <nav class="choices">
+      <a href="#one-ct">1 meter + 1 CT</a>
+      <a href="#two-meters">2 separate meters</a>
+      <a href="#dual-ct">1 dual-channel meter (2 CTs)</a>
+    </nav>
   </section>
-  <section id="troubleshooting">
-    <h2>Troubleshooting</h2>
-    <p>Open the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=84">Event List · PDF p. 84</a> and match the complete message. Select the symptom or code below.</p>
-    <details>
-      <summary>No live data in the app</summary>
-      <p>Compare the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=68">inverter display · PDF p. 68</a> with the app timestamp. If local readings are current, confirm that the correct plant and logger are linked. Check the logger’s network status. If local values are also missing, record the affected channels and active events.</p>
-    </details>
+  <section id="dc" data-group="wiring-diagrams" data-parent="wiring-diagrams" hidden>
+    <h2 tabindex="-1">DC coupled</h2>
+    <p>Australian single-inverter layout · Figure 4-37.<a class="sheet" href="../../assets/images/s1-au.png"><img src="../../assets/images/s1-au.png" alt="ESI direct PV system with grid CT"><span>Open full-size diagram ↗</span></a><a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=61">System layout · PDF p. 61</a> · <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=58">Meter and CT reference · PDF p. 58</a></p>
+    <nav class="choices">
+      <a href="#load-test">Run a load test</a>
+    </nav>
+  </section>
+  <section id="one-ct" data-group="wiring-diagrams" data-parent="ac" hidden>
+    <h2 tabindex="-1">1 meter + 1 CT</h2>
+    <p>The CT measures grid flow. The separate meter measures the existing PV inverter.<a class="sheet" href="../../assets/images/s1-ac-ct.jpg"><img src="../../assets/images/s1-ac-ct.jpg" alt="Single-phase ESI with a grid CT and PV meter"><span>Open full-size diagram ↗</span></a></p>
+    <nav class="choices">
+      <a href="#meter-settings">Meter settings · PV address 002</a>
+      <a href="#solar-missing">Solar generation missing</a>
+    </nav>
+  </section>
+  <section id="two-meters" data-group="wiring-diagrams" data-parent="ac" hidden>
+    <h2 tabindex="-1">2 separate meters</h2>
+    <p>Identify the grid meter (001) and the PV meter (002) on this direct-meter layout.<a class="sheet" href="../../assets/images/s1-two-meters.png"><img src="../../assets/images/s1-two-meters.png" alt="Separate direct-connected grid and PV meters"><span>Open full-size diagram ↗</span></a></p>
+    <nav class="choices">
+      <a href="#meter-settings">Meter settings · PV address 002</a>
+      <a href="#solar-missing">Solar generation missing</a>
+    </nav>
+  </section>
+  <section id="meter-settings" data-group="wiring-diagrams" data-parent="ac" hidden>
+    <h2 tabindex="-1">PV meter settings</h2>
+    <p>For the separate DDSU666 PV meter shown here, check the address display for <strong>002</strong>. Compare the communication format with the highlighted <strong>8n1</strong> option. This example applies to the PV meter only.<a class="sheet" href="../../assets/images/s1-meter-settings.png"><img src="../../assets/images/s1-meter-settings.png" alt="DDSU666 address 002 and communication format selection"><span>Open full-size diagram ↗</span></a></p>
+    <nav class="choices">
+      <a href="#comms">Check communication</a>
+      <a href="#ac">Choose another arrangement</a>
+    </nav>
+  </section>
+  <section id="dual-ct" data-group="wiring-diagrams" data-parent="ac" hidden>
+    <h2 tabindex="-1">Dual-channel meter · 2 CTs</h2>
+    <p>One meter reads both grid and third-party PV. Identify the grid and PV channels on the drawing.<a class="sheet" href="../../assets/images/s1-ac-dual.jpg"><img src="../../assets/images/s1-ac-dual.jpg" alt="Dual-channel meter with CT1 at grid and CT2 at PV"><span>Open full-size diagram ↗</span></a></p>
+    <nav class="choices">
+      <a href="#firmware">Check ESI firmware</a>
+      <a href="#solar-missing">Solar generation missing</a>
+    </nav>
+  </section>
+  <section id="commissioning" data-group="commissioning" data-parent="" hidden>
+    <h2 tabindex="-1">Commissioning</h2>
+    <p><a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=63">Pre-start checks and start-up sequence · PDF p. 63</a></p>
+    <nav class="choices">
+      <a href="#wiring-diagrams">Confirm wiring and metering</a>
+      <a href="#load-test">Run a load test</a>
+      <a href="#alerts">Review alerts</a>
+    </nav>
+  </section>
+  <section id="troubleshooting" data-group="troubleshooting" data-parent="" hidden>
+    <h2 tabindex="-1">What are you seeing?</h2>
+    <nav class="choices">
+      <a href="#solar-missing">Solar generation missing</a>
+      <a href="#load-test">Load test / Grid reading incorrect</a>
+      <a href="#firmware">Firmware update</a>
+    </nav>
+  </section>
+  <section id="solar-missing" data-group="troubleshooting" data-parent="troubleshooting" hidden>
+    <h2 tabindex="-1">Where is solar generation missing?</h2>
+    <p>Compare the ESI display and app at the same time while the PV system is generating.</p>
+    <nav class="choices">
+      <a href="#app">Only in the app</a>
+      <a href="#source">On the ESI display</a>
+      <a href="#generation">Unsure if PV is generating</a>
+    </nav>
+  </section>
+  <section id="app" data-group="troubleshooting" data-parent="solar-missing" hidden>
+    <h2 tabindex="-1">Check monitoring</h2>
+    <p>Compare the last update time with the inverter clock. Confirm the plant and logger match the site. Record the time and both readings if they still differ.</p>
+    <nav class="choices">
+      <a href="#support">Contact SOFAR</a>
+    </nav>
+  </section>
+  <section id="generation" data-group="troubleshooting" data-parent="solar-missing" hidden>
+    <h2 tabindex="-1">Confirm generation</h2>
+    <p>Look for current output on the PV inverter itself. Record its status and any alarm. A third-party PV inverter may report output even when the ESI shows zero.</p>
+    <nav class="choices">
+      <a href="#source">PV output confirmed</a>
+      <a href="#alerts">An alert is visible</a>
+      <a href="#support">Contact SOFAR</a>
+    </nav>
+  </section>
+  <section id="source" data-group="troubleshooting" data-parent="solar-missing" hidden>
+    <h2 tabindex="-1">Where is the PV connected?</h2>
+    <nav class="choices">
+      <a href="#direct">Direct to the ESI</a>
+      <a href="#ac-check">Separate PV inverter</a>
+    </nav>
+  </section>
+  <section id="direct" data-group="troubleshooting" data-parent="source" hidden>
+    <h2 tabindex="-1">Check the PV display</h2>
+    <p>Compare the ESI PV information with the main power-flow screen. Record the time, PV readings and any current events. <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=68">Display guide · PDF p. 68</a></p>
+    <nav class="choices">
+      <a href="#dc">View DC layout</a>
+      <a href="#alerts">Review alerts</a>
+      <a href="#support">Contact SOFAR</a>
+    </nav>
+  </section>
+  <section id="ac-check" data-group="troubleshooting" data-parent="source" hidden>
+    <h2 tabindex="-1">Which meter is installed?</h2>
+    <nav class="choices">
+      <a href="#verify-one-ct">1 meter + 1 CT</a>
+      <a href="#verify-two-meters">2 separate meters</a>
+      <a href="#verify-dual-ct">1 dual-channel meter (2 CTs)</a>
+    </nav>
+  </section>
+  <section id="verify-one-ct" data-group="troubleshooting" data-parent="ac-check" hidden>
+    <h2 tabindex="-1">1 meter + 1 CT</h2>
+    <p>Check the separate PV meter address against 002.</p>
+    <nav class="choices">
+      <a href="#one-ct">View wiring diagram</a>
+      <a href="#meter-settings">Meter settings · PV address 002</a>
+      <a href="#comms">Continue to communication check</a>
+    </nav>
+  </section>
+  <section id="verify-two-meters" data-group="troubleshooting" data-parent="ac-check" hidden>
+    <h2 tabindex="-1">2 separate meters</h2>
+    <p>Check the separate PV meter address against 002. Confirm that the grid and PV meters have distinct addresses.</p>
+    <nav class="choices">
+      <a href="#two-meters">View wiring diagram</a>
+      <a href="#meter-settings">Meter settings · PV address 002</a>
+      <a href="#comms">Continue to communication check</a>
+    </nav>
+  </section>
+  <section id="verify-dual-ct" data-group="troubleshooting" data-parent="ac-check" hidden>
+    <h2 tabindex="-1">1 dual-channel meter (2 CTs)</h2>
+    <p>Compare both channels with the diagram. Check the ESI software version for dual-channel support.</p>
+    <nav class="choices">
+      <a href="#dual-ct">View wiring diagram</a>
+      <a href="#firmware">Check firmware compatibility</a>
+      <a href="#comms">Continue to communication check</a>
+    </nav>
+  </section>
+  <section id="firmware" data-group="troubleshooting" data-parent="troubleshooting" hidden>
+    <h2 tabindex="-1">ESI firmware update</h2>
+    <p>For the ESI 3–6K-S1 dual-channel meter case, compare the installed version in <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=82">System Information · PDF p. 82</a> with service reference <strong>050029</strong>. Confirm the package for the exact model and current version with SOFAR before updating. <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=85">Update procedure · PDF p. 85</a></p>
+    <nav class="choices">
+      <a href="#comms">Continue diagnosis</a>
+      <a href="#support">Contact SOFAR</a>
+    </nav>
+  </section>
+  <section id="comms" data-group="troubleshooting" data-parent="ac-check" hidden>
+    <h2 tabindex="-1">Can the ESI see the meter?</h2>
+    <p>Compare the meter and inverter communication indicators. Check for an active 105 alert.</p>
+    <nav class="choices">
+      <a href="#pv-reading">Yes, communication is present</a>
+      <a href="#meter-fault">No or uncertain</a>
+    </nav>
+  </section>
+  <section id="meter-fault" data-group="troubleshooting" data-parent="comms" hidden>
+    <h2 tabindex="-1">Check meter communication</h2>
+    <p>Compare the installed meter and configured source with the correct wiring layout. Record both display indicators and the complete event text.</p>
+    <nav class="choices">
+      <a href="#wiring-diagrams">Find the matching diagram</a>
+      <a href="#alerts">Review alerts</a>
+      <a href="#support">Contact SOFAR</a>
+    </nav>
+  </section>
+  <section id="pv-reading" data-group="troubleshooting" data-parent="comms" hidden>
+    <h2 tabindex="-1">Does the PV meter show generation?</h2>
+    <p>Compare its reading and direction with the third-party inverter at the same time. Record whether the value is missing, zero or reversed.</p>
+    <nav class="choices">
+      <a href="#app">Yes, ESI now shows PV too</a>
+      <a href="#pv-check">No, or the direction looks wrong</a>
+      <a href="#support">Contact SOFAR</a>
+    </nav>
+  </section>
+  <section id="load-test" data-group="troubleshooting" data-parent="troubleshooting" hidden>
+    <h2 tabindex="-1">Start with grid only</h2>
+    <p>Use a verified grid-only test condition, with PV and battery power at zero. Follow the approved site procedure for isolation. Compare grid import and site load on the ESI display. Do they agree?</p>
+    <nav class="choices">
+      <a href="#load-change">Yes, check a known load</a>
+      <a href="#grid-check">No, check grid metering</a>
+      <a href="#support">Contact SOFAR</a>
+    </nav>
+  </section>
+  <section id="grid-check" data-group="troubleshooting" data-parent="load-test" hidden>
+    <h2 tabindex="-1">Check the grid measurement</h2>
+    <p>Compare the grid measurement point and direction against the selected site diagram. Check which meter or channel supplies the grid reading. Repeat the baseline after correction.</p>
+    <nav class="choices">
+      <a href="#wiring-diagrams">View wiring diagrams</a>
+      <a href="#load-test">Repeat grid-only test</a>
+      <a href="#support">Contact SOFAR</a>
+    </nav>
+  </section>
+  <section id="load-change" data-group="troubleshooting" data-parent="load-test" hidden>
+    <h2 tabindex="-1">Does the load reading respond?</h2>
+    <p>Record the baseline. Switch on a known household load and compare the increase in load and grid import with its rated power.</p>
+    <nav class="choices">
+      <a href="#pv-test">Yes, check solar</a>
+      <a href="#grid-check">No, review grid measurement</a>
+    </nav>
+  </section>
+  <section id="pv-test" data-group="troubleshooting" data-parent="load-change" hidden>
+    <h2 tabindex="-1">Check solar contribution</h2>
+    <p>With PV generation confirmed and the battery still idle, compare PV output, grid flow and load. Does the load remain consistent for the same appliances?</p>
+    <nav class="choices">
+      <a href="#battery-test">Yes, check battery flow</a>
+      <a href="#pv-check">No, review solar measurement</a>
+    </nav>
+  </section>
+  <section id="pv-check" data-group="troubleshooting" data-parent="pv-test" hidden>
+    <h2 tabindex="-1">Review solar measurement</h2>
+    <p>Compare the actual PV source with the selected site diagram. For AC coupling, check the PV measurement point, channel and direction.</p>
+    <nav class="choices">
+      <a href="#solar-missing">Diagnose missing solar</a>
+      <a href="#wiring-diagrams">View wiring diagrams</a>
+      <a href="#load-test">Repeat load test</a>
+      <a href="#support">Contact SOFAR</a>
+    </nav>
+  </section>
+  <section id="battery-test" data-group="troubleshooting" data-parent="pv-test" hidden>
+    <h2 tabindex="-1">Check battery contribution</h2>
+    <p>Under normal operation, compare charge or discharge with the change in grid flow. Is the load still consistent?</p>
+    <nav class="choices">
+      <a href="#finish">Yes, record results</a>
+      <a href="#support">Contact SOFAR</a>
+    </nav>
+  </section>
+  <section id="finish" data-group="troubleshooting" data-parent="battery-test" hidden>
+    <h2 tabindex="-1">Record the test</h2>
+    <p>Save the time and a photo of the energy-flow screen showing grid, PV, battery and load. Review active alerts before handover.</p>
+    <nav class="choices">
+      <a href="#alerts">Review alerts</a>
+      <a href="#load-test">Repeat load test</a>
+    </nav>
+  </section>
+  <section id="support" data-group="troubleshooting" data-parent="troubleshooting" hidden>
+    <h2 tabindex="-1">Contact SOFAR</h2>
+    <p>Have the model, firmware version, meter type and photos of the readings ready. Call during support hours using the button below.</p>
+  </section>
+  <section id="alerts" data-group="alerts" hidden>
+    <h2 tabindex="-1">Alert codes</h2>
+    <p>Match the full message in the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=84">Event List · PDF p. 84</a>.</p>
     <details>
       <summary>001 · Grid overvoltage</summary>
       <p>Record the grid voltage shown, the event time and whether it repeats. Check the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=88">grid fault table · PDF p. 88</a>. Refer recurring events to technical support with the readings and site details.</p>
@@ -82,15 +294,13 @@
       <p>If the message says BMS Short, stop commissioning and contact SOFAR with the battery model, exact alarm and event time. <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=94">Battery alarm table · PDF p. 94</a></p>
     </details>
   </section>
-  <section id="firmware">
-    <h2>Firmware details</h2>
-    <p>Open <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=82">System Information · PDF p. 82</a> and record the inverter software version and full model. Include a photo of the version screen when requesting an update from SOFAR.</p>
-  </section>
-  <aside class="contact">
-    <div><h2>Need help on site?</h2><p>Have the model, serial number, event photo and time ready when you call during support hours.</p></div>
-    <a href="tel:1300176327">Call 1300 176 327</a>
-  </aside>
-  <a class="back" href="../">← Back to products</a>
+  </div>
+  <nav class="controls" hidden>
+    <a id="previous" href="#">← Back</a>
+    <a href="#menu">Start again</a>
+  </nav>
+  <a class="call" href="tel:1300176327">Call SOFAR · 1300 176 327</a>
+  <script src="../../assets/js/powerall.js"></script>
 </main>
 <footer class="wrap">SOFAR Australia &nbsp; / &nbsp; Technical Support Centre</footer>
 </body>

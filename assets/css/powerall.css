@@ -1,0 +1,23 @@
+.guide { max-width:800px }
+.jump { display:grid; grid-template-columns:1fr 1fr; scroll-margin-top:12px }
+.jump a { min-height:62px }
+.jump [aria-current] { background:#005bbd; color:white }
+#steps section { padding:10px 0 20px }
+#steps h2:focus { outline:none }
+.choices { display:grid; gap:10px; margin-top:18px }
+.guide .choices a {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:15px 16px; border:1px solid #c6dcf5; border-radius:12px;
+  text-decoration:none; color:#102e50; font-weight:600;
+}
+.choices a::after { content:"›"; color:#005bbd; font-size:24px; line-height:1 }
+.choices a:hover { background:#eff7ff }
+.guide .sheet { display:block; margin:14px 0; font-size:16px }
+.sheet img { display:block; max-height:460px; margin:0 auto 10px }
+.controls:not([hidden]) { display:flex; justify-content:space-between }
+.controls a, .call { display:block; padding:14px 0; color:#005bbd; font-weight:600 }
+.call { text-align:center; border-radius:12px; background:#edf6ff; margin-top:16px }
+@media(max-width:375px) {
+  .jump a { font-size:14px }
+  #steps h2 { font-size:22px }
+}
