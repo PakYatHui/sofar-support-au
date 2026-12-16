@@ -12,6 +12,7 @@
     small { font-size:14px; color:#506581 }
     h1 { font-size:clamp(27px,6vw,36px); margin-top:7px }
     h2 { font-size:22px; margin-bottom:14px }
+    h2:focus { outline:none }
     p { font-size:17px; margin:0 0 18px }
     button { font:inherit; font-weight:600; background:white; cursor:pointer; border:0; min-height:48px; padding:10px 0; color:#005bbd }
     article button { display:flex; justify-content:space-between; text-align:left; gap:10px; border:1px solid #bfd6ef; border-radius:12px; padding:14px; width:100%; margin:10px 0 }
@@ -20,6 +21,13 @@
     nav { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #dae6f4; margin-top:22px }
     button:disabled { color:#71839a; cursor:default }
     .call { display:block; text-align:center; padding:14px; background:#edf6ff; border-radius:12px; margin:16px 0; font-weight:600; color:#005bbd }
+    .screen { display:block; margin:0 0 18px; text-decoration:underline; color:#005bbd; font-size:15px }
+    .screen img { display:block; border:1px solid #dbe6f3; border-radius:8px; margin-bottom:5px }
+    figure { margin:0 0 18px; border:1px solid #dae6f4; border-radius:10px; overflow:hidden }
+    .toolbar, .columns { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px; background:#f0f0f0; font-size:14px }
+    .toolbar strong { background:#006ccc; color:white; padding:7px 10px; border-radius:3px; outline:2px solid #e34b4b; outline-offset:3px }
+    .columns { background:#f7f9fb; font-size:13px; font-weight:600 }
+    figcaption { padding:10px; font-size:14px; color:#506581 }
   </style>
 </head>
 <body>
@@ -34,23 +42,70 @@
   <nav><button id="prev">← Back</button><button id="reset">Start again</button></nav>
   <a class="call" href="tel:1300176327">Call SOFAR · 1300 176 327</a>
 </main>
+<template id="toolbar">
+  <figure>
+    <div class="toolbar">Device registration <strong>Registration</strong></div>
+    <div class="columns"><span>Operation Type</span><span>Status</span><span>Feedback</span></div>
+    <figcaption>SOLARMAN web portal · Simplified view</figcaption>
+  </figure>
+</template>
 <script>
 const steps = {
-  model: ['Which inverter is installed?', 'Record the full model shown on the label.', ['ESI','firmware'], ['HYD','firmware'], ['Other or unsure','identify']],
-  identify: ['Confirm the model', 'Ask the installer to confirm the full model before checking firmware compatibility.', ['Model confirmed','firmware'], ['Still unsure','support']],
-  firmware: ['Is the required firmware installed?', 'Compare the installed version with the version confirmed for this model and site.', ['Yes','registration'], ['No or unsure','update']],
-  update: ['Check the firmware with the installer', 'Ask the installer to confirm the applicable version and complete any required update. Record the installed version.', ['Firmware confirmed','registration'], ['Unable to confirm','support']],
-  registration: ['Did Device Registration succeed?', 'Check Device Registration in SOLARMAN. A visible monitoring plant alone does not confirm registration.', ['Yes, registration succeeded','parallel'], ['Failed or unclear','register']],
-  register: ['Check the registration result', 'Ask the installer to check the registration record. Save the exact message if registration failed.', ['Registration now successful','parallel'], ['Still unresolved','regFail']],
-  parallel: ['Are the inverters running in parallel?', '', ['Yes','master'], ['No, single inverter','result'], ['Unsure','verify']],
-  master: ['Is the Master inverter registered?', 'Compare the registered serial number with the Master inverter identified by the installer.', ['Yes, it matches','result'], ['No or unsure','verify']],
-  verify: ['Confirm the site configuration', 'Ask the installer to confirm the system layout and verify the registered device against the site requirements.', ['Recheck Device Registration','registration'], ['Unable to confirm','support']],
-  result: ['What is the latest CSIP test result?', 'If the installer corrected any settings, ask for the result of a fresh test.', ['Passed','pass'], ['Still failing','fail'], ['Awaiting a result','pending']],
-  pending: ['Request the test result', 'Ask the installer for the latest verification result and test time.', ['Result available','result']],
-  pass: ['Test passed', 'Save the successful result and test time with the case.'],
-  fail: ['What reason does the failed test show?', 'Take a screenshot showing the failed step, full message and error code. If no reason appears, capture the result screen and mention that the reason was missing.', ['Screenshot ready','support']],
-  regFail: ['Capture the registration error', 'Take a screenshot of the Device Registration result with the full error message.', ['Screenshot ready','support']],
-  support: ['Send the details to SOFAR', 'Send the screenshot privately via WhatsApp or WeChat to your SOFAR support contact. Include the model, firmware version, registration status, single or parallel setup, Master check if applicable and test time. Hide unrelated personal information.']
+  model: ['Which inverter are you registering?',
+    'Have the full model and serial number ready. You’ll use your SOLARMAN Business account to check the registration.',
+    ['ESI', 'parallel'], ['HYD', 'parallel'], ['Other or unsure', 'identify'],
+    ['I already have a registration result', 'status']],
+  identify: ['Confirm the model',
+    'Check the inverter details in your site records or SOLARMAN. Record the full model and serial number.',
+    ['Model confirmed', 'parallel'], ['Unable to confirm', 'support']],
+  parallel: ['Are the inverters running in parallel?', '',
+    ['Yes', 'master'], ['No, single inverter', 'applications'], ['Unsure', 'verify']],
+  master: ['Confirm the Master inverter',
+    'Match the Master inverter serial number in your site records to the device you are registering in SOLARMAN.',
+    ['Master serial number confirmed', 'applications'], ['Unable to confirm', 'verify']],
+  verify: ['Check your site records',
+    'Confirm the system layout and which device is the Master before submitting a registration.',
+    ['Check the system again', 'parallel'], ['Contact SOFAR', 'support']],
+  applications: ['Open Device registration',
+    'Sign in to SOLARMAN Business on the web. Select Applications in the left menu, then Device registration.',
+    ['Start a new registration', 'register'], ['Check an existing result', 'status']],
+  register: ['Select Registration',
+    'On the Device registration page, select Registration in the top right.',
+    ['Continue to provider selection', 'provider']],
+  provider: ['Select the power service provider',
+    'Choose the provider for this site. Complete the required fields in SOLARMAN, check the inverter serial number and submit the registration.',
+    ['Submitted · Check status', 'status'], ['Unable to submit', 'support']],
+  status: ['What does Status show?',
+    'Find the latest registration for this device. Check Operation Type, device serial number and time. A Success on a “Log out device” row only confirms logout.',
+    ['Success', 'registered'], ['Fail', 'feedback'], ['Pending or no result', 'pending']],
+  feedback: ['What does Feedback say?',
+    'Save a screenshot showing the failed registration, its time and the full Feedback message.',
+    ['CSIP enable error', 'update'], ['Another error or no reason shown', 'support']],
+  update: ['CSIP enable error · Firmware update required',
+    'Send SOFAR the error screenshot, inverter model, serial number and current firmware version privately. Request the firmware update. Once SOFAR confirms the update, retry Device registration and check the new result.',
+    ['Update confirmed · Retry registration', 'applications'], ['How to contact SOFAR', 'support']],
+  pending: ['Check the latest record',
+    'Refresh the Device registration list and check the device serial number and time filters. If the status stays unclear, capture the screen for SOFAR.',
+    ['Check status again', 'status'], ['Contact SOFAR', 'support']],
+  registered: ['Registration succeeded',
+    'For a parallel system, verify the successful record is for the Master inverter. Check the latest CSIP test result separately.',
+    ['Check CSIP test result', 'result'], ['Review the registered device', 'parallel']],
+  result: ['What is the latest CSIP test result?',
+    'Check the result for the registered device after any corrections.',
+    ['Passed', 'pass'], ['Still failing', 'fail'], ['Awaiting a result', 'waiting']],
+  waiting: ['Awaiting the CSIP test result',
+    'Save the registration confirmation and check the test record again when the result is available.',
+    ['Check test result', 'result'], ['Contact SOFAR', 'support']],
+  pass: ['Test passed', 'Save the successful test result and time with the case.'],
+  fail: ['Capture the test failure',
+    'Take a screenshot showing the failed step, full reason, error code and test time. If no reason appears, capture the result screen and mention that the reason was missing.',
+    ['CSIP enable error', 'update'], ['Other failure · Contact SOFAR', 'support']],
+  support: ['Send the details to SOFAR',
+    'Send the relevant screenshot privately via WhatsApp or WeChat to your SOFAR support contact. Include the model, firmware version, registration status, test time and Master check if applicable. Hide unrelated personal information.']
+};
+const screenshots = {
+  applications: ['solarman-applications.png', 'Applications and Device registration highlighted in SOLARMAN Business'],
+  provider: ['solarman-provider.png', 'Power service provider selection in the Register form']
 };
 const historySteps = ['model'];
 const article = document.querySelector('article');
@@ -65,6 +120,23 @@ function render(moveFocus = true){
     const p = document.createElement('p');
     p.textContent = note;
     article.append(p);
+  }
+  const key = historySteps.at(-1);
+  if (screenshots[key]) {
+    const [file, alt] = screenshots[key];
+    const link = document.createElement('a');
+    link.className = 'screen';
+    link.href = '../../assets/images/' + file;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const image = document.createElement('img');
+    image.src = link.href;
+    image.alt = alt;
+    link.append(image, 'Open full-size screenshot ↗');
+    article.append(link);
+  }
+  if (key === 'register' || key === 'status') {
+    article.append(document.querySelector('#toolbar').content.cloneNode(true));
   }
   for(const [label, next] of options){
     const button = document.createElement('button');
