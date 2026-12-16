@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSIP-AUS Test Failed | SOFAR Australia</title>
+  <link rel="icon" href="../../assets/icons/sun.svg">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <style>
+    main.wrap { max-width:680px }
+    .intro { background:#edf6ff; border-radius:16px; padding:20px; margin:12px 0 24px }
+    small { font-size:14px; color:#506581 }
+    h1 { font-size:clamp(27px,6vw,36px); margin-top:7px }
+    h2 { font-size:22px; margin-bottom:14px }
+    p { font-size:17px; margin:0 0 18px }
+    button { font:inherit; font-weight:600; background:white; cursor:pointer; border:0; min-height:48px; padding:10px 0; color:#005bbd }
+    article button { display:flex; justify-content:space-between; text-align:left; gap:10px; border:1px solid #bfd6ef; border-radius:12px; padding:14px; width:100%; margin:10px 0 }
+    article button::after { content:"›" }
+    button:hover { background:#eff7ff }
+    nav { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #dae6f4; margin-top:22px }
+    button:disabled { color:#71839a; cursor:default }
+    .call { display:block; text-align:center; padding:14px; background:#edf6ff; border-radius:12px; margin:16px 0; font-weight:600; color:#005bbd }
+  </style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="../../">SOFAR <span>Australia</span></a>
+  <a class="home" href="../../">Home</a>
+</div></header>
+<main class="wrap">
+  <a class="back" href="../#technical-escalation">← Technical Escalation</a>
+  <div class="intro"><small>Retailer</small><h1>CSIP-AUS Test Failed</h1></div>
+  <article aria-live="polite"></article>
+  <nav><button id="prev">← Back</button><button id="reset">Start again</button></nav>
+  <a class="call" href="tel:1300176327">Call SOFAR · 1300 176 327</a>
+</main>
+<script>
+const steps = {
+  model: ['Which inverter is installed?', 'Record the full model shown on the label.', ['ESI','firmware'], ['HYD','firmware'], ['Other or unsure','identify']],
+  identify: ['Confirm the model', 'Ask the installer to confirm the full model before checking firmware compatibility.', ['Model confirmed','firmware'], ['Still unsure','support']],
+  firmware: ['Is the required firmware installed?', 'Compare the installed version with the version confirmed for this model and site.', ['Yes','registration'], ['No or unsure','update']],
+  update: ['Check the firmware with the installer', 'Ask the installer to confirm the applicable version and complete any required update. Record the installed version.', ['Firmware confirmed','registration'], ['Unable to confirm','support']],
+  registration: ['Did Device Registration succeed?', 'Check Device Registration in SOLARMAN. A visible monitoring plant alone does not confirm registration.', ['Yes, registration succeeded','parallel'], ['Failed or unclear','register']],
+  register: ['Check the registration result', 'Ask the installer to check the registration record. Save the exact message if registration failed.', ['Registration now successful','parallel'], ['Still unresolved','regFail']],
+  parallel: ['Are the inverters running in parallel?', '', ['Yes','master'], ['No, single inverter','result'], ['Unsure','verify']],
+  master: ['Is the Master inverter registered?', 'Compare the registered serial number with the Master inverter identified by the installer.', ['Yes, it matches','result'], ['No or unsure','verify']],
+  verify: ['Confirm the site configuration', 'Ask the installer to confirm the system layout and verify the registered device against the site requirements.', ['Recheck Device Registration','registration'], ['Unable to confirm','support']],
+  result: ['What is the latest CSIP test result?', 'If the installer corrected any settings, ask for the result of a fresh test.', ['Passed','pass'], ['Still failing','fail'], ['Awaiting a result','pending']],
+  pending: ['Request the test result', 'Ask the installer for the latest verification result and test time.', ['Result available','result']],
+  pass: ['Test passed', 'Save the successful result and test time with the case.'],
+  fail: ['What reason does the failed test show?', 'Take a screenshot showing the failed step, full message and error code. If no reason appears, capture the result screen and mention that the reason was missing.', ['Screenshot ready','support']],
+  regFail: ['Capture the registration error', 'Take a screenshot of the Device Registration result with the full error message.', ['Screenshot ready','support']],
+  support: ['Send the details to SOFAR', 'Send the screenshot privately via WhatsApp or WeChat to your SOFAR support contact. Include the model, firmware version, registration status, single or parallel setup, Master check if applicable and test time. Hide unrelated personal information.']
+};
+const historySteps = ['model'];
+const article = document.querySelector('article');
+const prev = document.querySelector('#prev');
+function render(moveFocus = true){
+  const [question, note, ...options] = steps[historySteps.at(-1)];
+  const heading = document.createElement('h2');
+  heading.textContent = question;
+  heading.tabIndex = -1;
+  article.replaceChildren(heading);
+  if(note){
+    const p = document.createElement('p');
+    p.textContent = note;
+    article.append(p);
+  }
+  for(const [label, next] of options){
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.onclick = () => { historySteps.push(next); render(); };
+    article.append(button);
+  }
+  prev.disabled = historySteps.length === 1;
+  if (moveFocus) heading.focus();
+}
+prev.onclick = () => { historySteps.pop(); render(); };
+document.querySelector('#reset').onclick = () => { historySteps.length = 1; render(); };
+render(false);
+</script>
+</body>
+</html>
