@@ -30,7 +30,17 @@
   </nav>
   <div id="steps">
   <section id="wiring-diagrams" data-group="wiring-diagrams" data-parent="" hidden>
-    <h2 tabindex="-1">How is the solar connected?</h2>
+    <h2 tabindex="-1">Wiring diagrams</h2>
+    <div class="wiring-note">
+      <strong>CT arrows point towards the grid</strong>
+      <p>Check every CT, whether connected to the inverter or a meter. On a 2 CT meter, both CT1 (grid) and CT2 (third-party PV) point towards the grid.</p>
+    </div>
+    <div class="wiring-note update-note">
+      <strong>2 CT meter · Firmware update required</strong>
+      <p>For this ESI setup, update to <strong>V050029</strong> to display third-party PV generation. Confirm compatibility with SOFAR first.</p>
+      <a href="#firmware">Firmware update guide →</a>
+    </div>
+    <h3>How is the solar connected?</h3>
     <nav class="choices">
       <a href="#dc">DC coupled · PV directly to ESI</a>
       <a href="#ac">AC coupled · Separate PV inverter</a>
@@ -79,7 +89,7 @@
     <h2 tabindex="-1">Dual-channel meter · 2 CTs</h2>
     <p>One meter reads both grid and third-party PV. Identify the grid and PV channels on the drawing.<a class="sheet" href="../../assets/images/s1-ac-dual.jpg"><img src="../../assets/images/s1-ac-dual.jpg" alt="Dual-channel meter with CT1 at grid and CT2 at PV"><span>Open full-size diagram ↗</span></a></p>
     <nav class="choices">
-      <a href="#firmware">Check ESI firmware</a>
+      <a href="#firmware">Firmware update guide · V050029</a>
       <a href="#solar-missing">Solar generation missing</a>
     </nav>
   </section>
@@ -169,16 +179,22 @@
   </section>
   <section id="verify-dual-ct" data-group="troubleshooting" data-parent="ac-check" hidden>
     <h2 tabindex="-1">1 dual-channel meter (2 CTs)</h2>
-    <p>Compare both channels with the diagram. Check the ESI software version for dual-channel support.</p>
+    <p>Check that both CT arrows point towards the grid, including CT2 on the third-party PV side. This setup requires the ESI firmware update to display PV generation.</p>
     <nav class="choices">
       <a href="#dual-ct">View wiring diagram</a>
-      <a href="#firmware">Check firmware compatibility</a>
+      <a href="#firmware">Firmware update guide · V050029</a>
       <a href="#comms">Continue to communication check</a>
     </nav>
   </section>
   <section id="firmware" data-group="troubleshooting" data-parent="troubleshooting" hidden>
     <h2 tabindex="-1">ESI firmware update</h2>
-    <p>For the ESI 3–6K-S1 dual-channel meter case, compare the installed version in <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=82">System Information · PDF p. 82</a> with service reference <strong>050029</strong>. Confirm the package for the exact model and current version with SOFAR before updating. <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=85">Update procedure · PDF p. 85</a></p>
+    <p>ESI 3–6K-S1 · Dual-channel meter (2 CTs) · Third-party PV monitoring</p>
+    <ol>
+      <li><strong>Check the current version.</strong> Record the full inverter model and software version in <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=82">System Information · PDF p. 82</a>.</li>
+      <li><strong>Firmware package · V050029.</strong> Download pending. Ask SOFAR to confirm the package for your model and installed version before making any change.</li>
+      <li><strong>USB update guide.</strong> The illustrated walkthrough is coming soon. See the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=85">SOFAR update procedure · PDF p. 85</a>.</li>
+      <li><strong>Verify the result.</strong> Recheck the software version and compare the ESI solar reading with the third-party inverter while it is generating.</li>
+    </ol>
     <nav class="choices">
       <a href="#comms">Continue diagnosis</a>
       <a href="#support">Contact SOFAR</a>

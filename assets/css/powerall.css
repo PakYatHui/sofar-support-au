@@ -1,4 +1,9 @@
 .guide { max-width:800px }
+.wiring-note { margin:14px 0; padding:14px 16px; background:#edf6ff; border-left:4px solid #005bbd; border-radius:8px }
+.guide .wiring-note p { margin-top:4px; font-size:16px; line-height:1.45 }
+.update-note { background:#fff7e5; border-color:#d88a12 }
+.update-note a { display:inline-flex; align-items:center; min-height:44px; font-weight:600 }
+#wiring-diagrams h3 { margin:20px 0 0; font-size:19px }
 .jump { display:grid; grid-template-columns:1fr 1fr; scroll-margin-top:12px }
 .jump a { min-height:62px }
 .jump [aria-current] { background:#005bbd; color:white }
