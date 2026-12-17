@@ -31,14 +31,14 @@
   <div id="steps">
   <section id="wiring-diagrams" data-group="wiring-diagrams" data-parent="" hidden>
     <h2 tabindex="-1">Wiring diagrams</h2>
+    <div class="wiring-note update-note">
+      <strong>2 CT meter · Firmware update required</strong>
+      <p>Update the inverter firmware to display third-party PV generation. ESI 5K target · <strong>V050029</strong>.</p>
+      <a href="#firmware">Firmware update guide →</a>
+    </div>
     <div class="wiring-note">
       <strong>CT arrows point towards the grid</strong>
       <p>Check every CT, whether connected to the inverter or a meter. On a 2 CT meter, both CT1 (grid) and CT2 (third-party PV) point towards the grid.</p>
-    </div>
-    <div class="wiring-note update-note">
-      <strong>2 CT meter · Firmware update required</strong>
-      <p>For this ESI setup, update to <strong>V050029</strong> to display third-party PV generation. Confirm compatibility with SOFAR first.</p>
-      <a href="#firmware">Firmware update guide →</a>
     </div>
     <h3>How is the solar connected?</h3>
     <nav class="choices">
@@ -51,7 +51,7 @@
     <nav class="choices">
       <a href="#one-ct">1 meter + 1 CT</a>
       <a href="#two-meters">2 separate meters</a>
-      <a href="#dual-ct">1 dual-channel meter (2 CTs)</a>
+      <a href="#dual-ct">2 CT meter · Firmware update required</a>
     </nav>
   </section>
   <section id="dc" data-group="wiring-diagrams" data-parent="wiring-diagrams" hidden>
@@ -87,9 +87,12 @@
   </section>
   <section id="dual-ct" data-group="wiring-diagrams" data-parent="ac" hidden>
     <h2 tabindex="-1">Dual-channel meter · 2 CTs</h2>
+    <div class="wiring-note update-note">
+      <strong>2 CT meter · Firmware update required for PV readings</strong>
+      <a href="#firmware">Open SofarCloud upgrade guide →</a>
+    </div>
     <p>One meter reads both grid and third-party PV. Identify the grid and PV channels on the drawing.<a class="sheet" href="../../assets/images/s1-ac-dual.jpg"><img src="../../assets/images/s1-ac-dual.jpg" alt="Dual-channel meter with CT1 at grid and CT2 at PV"><span>Open full-size diagram ↗</span></a></p>
     <nav class="choices">
-      <a href="#firmware">Firmware update guide · V050029</a>
       <a href="#solar-missing">Solar generation missing</a>
     </nav>
   </section>
@@ -156,7 +159,7 @@
     <nav class="choices">
       <a href="#verify-one-ct">1 meter + 1 CT</a>
       <a href="#verify-two-meters">2 separate meters</a>
-      <a href="#verify-dual-ct">1 dual-channel meter (2 CTs)</a>
+      <a href="#verify-dual-ct">2 CT meter · Firmware update required</a>
     </nav>
   </section>
   <section id="verify-one-ct" data-group="troubleshooting" data-parent="ac-check" hidden>
@@ -179,22 +182,35 @@
   </section>
   <section id="verify-dual-ct" data-group="troubleshooting" data-parent="ac-check" hidden>
     <h2 tabindex="-1">1 dual-channel meter (2 CTs)</h2>
-    <p>Check that both CT arrows point towards the grid, including CT2 on the third-party PV side. This setup requires the ESI firmware update to display PV generation.</p>
+    <div class="wiring-note update-note">
+      <strong>2 CT meter · Firmware update required for PV readings</strong>
+      <a href="#firmware">Open SofarCloud upgrade guide →</a>
+    </div>
+    <p>Check that both CT arrows point towards the grid, including CT2 on the third-party PV side.</p>
     <nav class="choices">
       <a href="#dual-ct">View wiring diagram</a>
-      <a href="#firmware">Firmware update guide · V050029</a>
       <a href="#comms">Continue to communication check</a>
     </nav>
   </section>
   <section id="firmware" data-group="troubleshooting" data-parent="troubleshooting" hidden>
-    <h2 tabindex="-1">ESI firmware update</h2>
-    <p>ESI 3–6K-S1 · Dual-channel meter (2 CTs) · Third-party PV monitoring</p>
+    <h2 tabindex="-1">SofarCloud firmware update</h2>
+    <div class="firmware-target">
+      <strong>2 CT meter · Firmware update required for third-party PV readings</strong>
+      <p>ESI 5K target · <strong>V050029</strong> (V50029). For other ESI models, confirm the target with SOFAR.</p>
+    </div>
     <ol>
-      <li><strong>Check the current version.</strong> Record the full inverter model and software version in <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=82">System Information · PDF p. 82</a>.</li>
-      <li><strong>Firmware package · V050029.</strong> Download pending. Ask SOFAR to confirm the package for your model and installed version before making any change.</li>
-      <li><strong>USB update guide.</strong> The illustrated walkthrough is coming soon. See the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=85">SOFAR update procedure · PDF p. 85</a>.</li>
-      <li><strong>Verify the result.</strong> Recheck the software version and compare the ESI solar reading with the third-party inverter while it is generating.</li>
+      <li>Download <strong>SofarCloud</strong> from the App Store or Google Play. Register an <strong>Installer</strong> account or sign in with your existing one.</li>
+      <li>Enable Bluetooth and stay close to the inverter. Open <strong>Maintenance → Near Field O&amp;M → Discover Devices</strong>.</li>
+      <li>Select the inverter by matching its serial number. If prompted, enter the initial Bluetooth pairing code <strong>071500</strong> or the current code if it has changed.</li>
+      <li>Tap the <strong>Upgrade</strong> arrow, then <strong>Target Version</strong>. Check the model and select <strong>V050029 for ESI 5K</strong>. If the option is missing or the installed version is newer, contact SOFAR before proceeding.</li>
+      <li>Confirm <strong>Upgrade</strong>. Keep the connection stable until the app shows the result. Verify the installed version in <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=82">System Information</a>. Compare PV readings while the third-party inverter is generating.</li>
     </ol>
+    <h3>Video guide · SofarCloud on ESI 5K</h3>
+    <p>Follow the menu locations in this silent demo. Use the target version above for your model.</p>
+    <video class="upgrade-demo" controls playsinline preload="none" poster="../../assets/videos/sofarcloud-upgrade.jpg" aria-label="SofarCloud Bluetooth firmware upgrade demonstration">
+      <source src="../../assets/videos/sofarcloud-upgrade.mp4" type="video/mp4">
+    </video>
+    <a href="../../assets/videos/sofarcloud-upgrade.mp4">Open video separately</a>
     <nav class="choices">
       <a href="#comms">Continue diagnosis</a>
       <a href="#support">Contact SOFAR</a>

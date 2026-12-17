@@ -7,7 +7,10 @@ const title = document.title;
 
 function showStep() {
   const active = Array.from(steps).find(step => '#' + step.id === location.hash);
-  for (const step of steps) step.hidden = step !== active;
+  for (const step of steps) {
+    if (!step.hidden && step !== active) step.querySelector('video')?.pause();
+    step.hidden = step !== active;
+  }
   for (const tab of tabs) {
     if (active && tab.hash === '#' + active.dataset.group) tab.setAttribute('aria-current', 'step');
     else tab.removeAttribute('aria-current');

@@ -1,7 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const types = {html:'text/html', css:'text/css', js:'text/javascript', svg:'image/svg+xml',
+const types = {html:'text/html', css:'text/css', js:'text/javascript', svg:'image/svg+xml', mp4:'video/mp4',
   jpg:'image/jpeg', jpeg:'image/jpeg', webp:'image/webp', png:'image/png', pdf:'application/pdf'};
 http.createServer((req, res) => {
   const url = req.url.split('?')[0];

@@ -24,6 +24,9 @@ main:has(.detail:target) .finder { display:none }
 .jump a { display:grid; place-items:center; border:1px solid #c6dcf5; border-radius:10px; padding:10px 14px; min-height:48px; color:#005bbd; font-weight:600 }
 .jump a:hover, summary:hover { background:#edf6ff }
 .guide section { padding:26px 0; border-bottom:1px solid #dde8f4; scroll-margin-top:10px }
+.firmware-target { margin:16px 0; padding:16px; background:#fff7e5; border-left:4px solid #d88a12; border-radius:8px }
+.firmware-target p { margin-top:6px }
+.upgrade-demo { display:block; margin:16px 0; width:min(100%,300px); aspect-ratio:480/1038; border-radius:14px; background:#102e50 }
 .guide section p, .guide li { font-size:17px; line-height:1.65 }
 .guide ol { padding-left:24px; margin-bottom:0 }
 .guide li { padding-left:6px; margin-top:14px }
