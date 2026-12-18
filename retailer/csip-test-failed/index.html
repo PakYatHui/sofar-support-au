@@ -77,12 +77,12 @@ const steps = {
     ['Submitted · Check status', 'status'], ['Unable to submit', 'support']],
   status: ['What does Status show?',
     'Find the latest registration for this device. Check Operation Type, device serial number and time. A Success on a “Log out device” row only confirms logout.',
-    ['Success', 'registered'], ['Fail', 'feedback'], ['Pending or no result', 'pending']],
+    ['Success', 'registered'], ['Failed', 'feedback'], ['Pending or no result', 'pending']],
   feedback: ['What does Feedback say?',
-    'Save a screenshot showing the failed registration, its time and the full Feedback message.',
-    ['CSIP enable error', 'update'], ['Another error or no reason shown', 'support']],
-  update: ['CSIP enable error · Firmware update required',
-    'Send SOFAR the error screenshot, inverter model, serial number and current firmware version privately. Request the firmware update. Once SOFAR confirms the update, retry Device registration and check the new result.',
+    'Open Registration details and check Feedback under the failed device. If it matches the example below, ask SOFAR to update the inverter firmware for DNSP registration.',
+    ['CSIP_ENABLE_ERROR', 'update'], ['Another error or no reason shown', 'support']],
+  update: ['Firmware update required',
+    'For CSIP_ENABLE_ERROR, contact SOFAR and request an inverter firmware update for DNSP registration. Privately send the error screenshot, model, serial number and current firmware version. Once SOFAR confirms the update, retry Device registration and check the new status.',
     ['Update confirmed · Retry registration', 'applications'], ['How to contact SOFAR', 'support']],
   pending: ['Check the latest record',
     'Refresh the Device registration list and check the device serial number and time filters. If the status stays unclear, capture the screen for SOFAR.',
@@ -99,11 +99,12 @@ const steps = {
   pass: ['Test passed', 'Save the successful test result and time with the case.'],
   fail: ['Capture the test failure',
     'Take a screenshot showing the failed step, full reason, error code and test time. If no reason appears, capture the result screen and mention that the reason was missing.',
-    ['CSIP enable error', 'update'], ['Other failure · Contact SOFAR', 'support']],
+    ['CSIP_ENABLE_ERROR', 'update'], ['Other failure · Contact SOFAR', 'support']],
   support: ['Send the details to SOFAR',
     'Send the relevant screenshot privately via WhatsApp or WeChat to your SOFAR support contact. Include the model, firmware version, registration status, test time and Master check if applicable. Hide unrelated personal information.']
 };
 const screenshots = {
+  feedback: ['csip-enable-error.png', 'SOLARMAN Feedback showing CSIP_ENABLE_ERROR'],
   applications: ['solarman-applications.png', 'Applications and Device registration highlighted in SOLARMAN Business'],
   provider: ['solarman-provider.png', 'Power service provider selection in the Register form']
 };
