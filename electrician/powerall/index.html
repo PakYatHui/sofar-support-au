@@ -101,8 +101,41 @@
     <p><a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=63">Pre-start checks and start-up sequence · PDF p. 63</a></p>
     <nav class="choices">
       <a href="#wiring-diagrams">Confirm wiring and metering</a>
+      <a href="#battery-count">Check battery numbers</a>
       <a href="#load-test">Run a load test</a>
       <a href="#alerts">Review alerts</a>
+    </nav>
+  </section>
+  <section id="battery-count" data-group="commissioning" data-parent="commissioning" hidden>
+    <h2 tabindex="-1">Check battery numbers</h2>
+    <ol>
+      <li>On the inverter, press <strong>Back</strong> to open the main menu.</li>
+      <li>Use <strong>Up / Down</strong> to select <strong>4. System Information</strong>. Press <strong>OK (Enter)</strong>.</li>
+      <li>Select <strong>5. BMS Info</strong> and press <strong>OK</strong>.</li>
+      <li>Starting at <strong>BMS Info (1)</strong> (Pack 1), press <strong>Down</strong> to review the packs. Count each BMS serial number once.</li>
+    </ol>
+    <p><strong>Does the count match the number of battery modules installed on site?</strong></p>
+    <nav class="choices">
+      <a href="#load-test">Yes — run a load test</a>
+      <a href="#battery-com">No or no packs shown — check battery cables</a>
+    </nav>
+  </section>
+  <section id="battery-com" data-group="commissioning" data-parent="battery-count" hidden>
+    <h2 tabindex="-1">Check battery cables</h2>
+    <p class="wiring-note"><strong>Before touching any cables</strong>, follow the SOFAR shutdown and isolation procedure. Verify the circuit is de-energised.</p>
+    <h3>Communication (COM)</h3>
+    <p>For batteries labelled Link In and Link Out, check each battery group from top to bottom.</p>
+    <ol>
+      <li>Inverter battery <strong>COM → Link In</strong> on the first battery. Keep the inverter’s parallel Link ports separate.</li>
+      <li>Each battery’s <strong>Link Out → Link In</strong> on the next battery. Never connect <strong>Link Out to Link Out</strong>.</li>
+      <li>Check the terminating resistor on the last battery against the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=38">COM wiring diagram (Fig. 4-10)</a>.</li>
+    </ol>
+    <h3>Power cable polarity</h3>
+    <p>Check positive to positive (<strong>BAT+ to B+</strong>) and negative to negative (<strong>BAT− to B−</strong>). Follow the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=37">power wiring diagram (Fig. 4-9)</a> for the installed capacity.</p>
+    <p>Once all checks pass, follow the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=63">SOFAR start-up procedure</a> and check the count again.</p>
+    <nav class="choices">
+      <a href="#battery-count">Recheck battery numbers</a>
+      <a href="#support">Count still incorrect — contact support</a>
     </nav>
   </section>
   <section id="troubleshooting" data-group="troubleshooting" data-parent="" hidden>
