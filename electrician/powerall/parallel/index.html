@@ -1,187 +1,159 @@
 <!doctype html>
 <html lang="en-AU">
-<meta charset="utf-8">
-<link rel="icon" href="../../../assets/icons/sun.svg">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>ESI S1 | Parallel commissioning draft</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#eef4fb;color:#193352;font:16px/1.47 "Segoe UI",Arial,sans-serif}section{max-width:800px;margin:20px auto;padding:5%;background:white}header,footer{font-size:13px;color:#48617b}header{border-bottom:2px solid #1266bc;padding-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap}footer{border-top:1px solid #d3e1ee;padding-top:12px;margin-top:26px}h1{font-size:31px;line-height:1.14;margin:22px 0 10px}h2{font-size:19px;color:#074f95;margin:19px 0 6px}p{margin:7px 0}a{color:#0059a7}aside,.path,nav{padding:14px 16px;background:#eaf4ff;border-left:4px solid #1468be;margin:16px 0}aside{background:#fff4df;border-color:#bd6900;color:#633705}nav{display:flex;gap:18px;flex-wrap:wrap}table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}td,th{padding:10px 7px;text-align:left;border-bottom:1px solid #cddaea}th{background:#e7f2ff}li{margin:7px 0}ol,ul{padding-left:23px}img{width:100%;display:block;margin:12px auto}label{display:block;margin:9px 0}input{width:17px;height:17px;vertical-align:middle;margin:0 9px 2px 0}small{color:#48617b}details{margin:12px 0}summary{cursor:pointer;color:#0059a7}@media(max-width:500px){table{font-size:13px}td,th{padding:8px 4px}h1{font-size:26px}nav{gap:10px}header{gap:6px}section{margin:8px auto}}@page{size:A4;margin:14mm}@media print{body{background:white;font-size:11pt;print-color-adjust:exact}section{margin:0;padding:0;break-after:page}section:last-child{break-after:auto}nav{display:none}img{max-height:299px;object-fit:contain}h2{margin-top:15px}#p2{font-size:10pt}footer{font-size:9pt}a{text-decoration:none}}
-.return{max-width:800px;margin:0 auto;justify-content:space-between;background:white;border:0}.return a{padding:10px 0} @media print{.return{display:none}}</style>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Parallel commissioning | ESI 3–6K-S1</title>
+  <link rel="icon" href="../../../assets/icons/sun.svg">
+  <link rel="stylesheet" href="../../../assets/css/site.css">
+  <link rel="stylesheet" href="../../../assets/css/electrician.css">
+  <link rel="stylesheet" href="../../../assets/css/powerall.css">
+  <link rel="stylesheet" href="parallel.css">
+  <script src="parallel.js" defer></script>
+</head>
 <body>
-<nav class="return">
-<a href="../index.html#commissioning">← Commissioning</a>
-<a href="../../../index.html">Home</a>
-</nav>
-<section id="p1">
-<header>SOFAR Australia &nbsp; / &nbsp; ESI 3–6K-S1 <b>REVIEW DRAFT &nbsp; 1 / 4</b>
-</header>
-<h1>Parallel commissioning</h1>
-<p>Two single-phase inverters · Licensed electricians · Technical review only</p>
-<aside>
-<strong>Australia — confirm the site design first</strong>
-<p>SOFAR reports that multiple-inverter combinations have not been tested to AS/NZS 4777.2:2020. The manual advises against these combinations unless appropriate external devices are used in accordance with AS/NZS 4777.1. Stop until the designer confirms the arrangement, protection and network requirements for this site.</p>
-</aside>
-<nav>
-<a href="#p2">Wiring diagrams</a>
-<a href="#p3">System settings</a>
-<a href="#p4">Checks and faults</a>
-</nav>
-<h2>1 &nbsp; Identify both units</h2>
-<p>Record each model, serial number and firmware version. Identify the Master (Leader) and Slave (Follower) on the approved drawing. Check the exact model suffix before using the examples on page 2.</p>
-<h2>2 &nbsp; Check the parallel communication cable</h2>
-<p>Follow the site isolation procedure for all energy sources and verify de-energisation before touching cables or switches. Use the inverter Link ports for this check. Battery COM and monitoring RS485 are separate connections.</p>
-<div class="path">
-<strong>Master · Link Port 0 &nbsp; ↔ &nbsp; Slave · Link Port 1</strong>
-<br>Single-phase pair from the field guide. Identify ports by their labels.</div>
-<table>
-<tr>
-<th>Inverter</th>
-<th>Link Port 0</th>
-<th>Link Port 1</th>
-</tr>
-<tr>
-<td>Master</td>
-<td>Connected · DIP 1</td>
-<td>Empty · DIP ON</td>
-</tr>
-<tr>
-<td>Slave</td>
-<td>Empty · DIP ON</td>
-<td>Connected · DIP 1</td>
-</tr>
-</table>
-<p>
-<strong>DIP markings</strong> &nbsp; ON enables termination at an unused end. The position marked <strong>1</strong> disables termination at a connected port. Check both ends against the actual connector and the manufacturer’s drawing.</p>
-<p>If the labels or connector differ, pause and send SOFAR a photo of both Link ports on each unit.</p>
-<footer>Field guide · p. 6 &nbsp; / &nbsp; ESI manual &nbsp; <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=51">Port labels · p. 51</a> &nbsp; · &nbsp; <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=59">Fig. 4-35 and AU limitations · p. 59</a>
-</footer>
-</section>
-<section id="p2">
-<header>SOFAR Australia &nbsp; / &nbsp; ESI 3–6K-S1 <b>REVIEW DRAFT &nbsp; 2 / 4</b>
-</header>
-<h1>Which wiring layout is on site?</h1>
-<p>Open either diagram for a full-size view. Both examples show two ESI 5K-S1-A units. Use the approved site drawing for conductor sizes, breakers, earthing, backup circuits and external protection. These figures show the layout only.</p>
-<h2>DC coupled &nbsp; / &nbsp; PV strings at the hybrid inverters</h2>
-<a href="dc-parallel.png">
-<img alt="Original DC layout with PV strings, battery groups, grid CT and parallel link — open full size" src="dc-parallel.png">
-</a>
-<p>Trace the PV inputs and battery groups for each inverter. Check the grid measurement point against the Master connection.</p>
-<h2>AC coupled &nbsp; / &nbsp; Separate PV inverter</h2>
-<a href="ac-parallel.jpg">
-<img alt="Original AC layout with a separate PV inverter, metering and parallel link — open full size" src="ac-parallel.jpg">
-</a>
-<p>Identify the grid and third-party PV measurement points separately. Check CT direction towards the grid. Confirm which meter or CT arrangement the site uses before applying any address settings.</p>
-<footer>Original diagrams from Field guide · p. 6 &nbsp; / &nbsp; Backup design note · p. 8 &nbsp; / &nbsp; <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=59">AU limitations · p. 59</a>
-</footer>
-</section>
-<section id="p3">
-<header>SOFAR Australia &nbsp; / &nbsp; ESI 3–6K-S1 <b>REVIEW DRAFT &nbsp; 3 / 4</b>
-</header>
-<h1>Set up both inverter displays</h1>
-<p>Proceed only after the approved pre-start checks and start-up procedure. Complete the following checks on <strong>each inverter</strong>.</p>
-<h2>1 &nbsp; Check the site settings</h2>
-<p>Confirm the system time, approved grid profile, operating mode and site export limit against the connection agreement. If a value is unclear, obtain the approved settings before continuing.</p>
-<h2>2 &nbsp; Open Parallel Settings</h2>
-<div class="path">
-<strong>Back → Main menu → Advanced Settings → Parallel Settings</strong>
-</div>
-<p>Use Up / Down to select each item and OK to enter. Use authorised installer access. Follow the menu name if the item number differs.</p>
-<h2>3 &nbsp; Enter the settings on each unit</h2>
-<table>
-<tr>
-<th>Display setting</th>
-<th>First inverter</th>
-<th>Second inverter</th>
-</tr>
-<tr>
-<td>Parallel control</td>
-<td>Enable</td>
-<td>Enable</td>
-</tr>
-<tr>
-<td>Set Master/Slave</td>
-<td>Master / Leader</td>
-<td>Slave / Follower</td>
-</tr>
-<tr>
-<td>Set Parallel Address</td>
-<td>
-<b>00</b>
-</td>
-<td>
-<b>01</b>
-</td>
-</tr>
-<tr>
-<td>Save</td>
-<td>Confirm</td>
-<td>Confirm</td>
-</tr>
-</table>
-<p>The field guide uses <b>00 / 01</b> for this pair. The manual requires one Master and a unique parallel address for each inverter. Monitoring addresses and the PV meter address are configured separately.</p>
-<h2>4 &nbsp; Reopen and verify</h2>
-<p>Open Parallel Settings again on both displays. Compare the saved roles, addresses and enabled status with the table. If either unit shows different values, resolve the mismatch before the load test.</p>
-<h2>5 &nbsp; Check battery groups</h2>
-<p>Under Advanced Settings → Battery Parameter → Battery Number, compare Group 1 (BAT1) and Group 2 (BAT2) with the modules connected to each input. Check each inverter separately.</p>
-<footer>Field guide · p. 6 &nbsp; / &nbsp; <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=63">Pre-start · p. 63</a> &nbsp; · &nbsp; <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=76">Battery groups · p. 76</a> &nbsp; · &nbsp; <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=79">Parallel settings · p. 79</a> &nbsp; · &nbsp; <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=80">Addresses and Save · p. 80</a>
-</footer>
-</section>
-<section id="p4">
-<header>SOFAR Australia &nbsp; / &nbsp; ESI 3–6K-S1 <b>REVIEW DRAFT &nbsp; 4 / 4</b>
-</header>
-<h1>Verify the pair</h1>
-<p>Work through both displays before recording the result. Pause the test if an active fault or unexpected reading appears.</p>
-<h2>1 &nbsp; Check battery detection</h2>
-<div class="path">Back → System Information → BMS Info</div>
-<p>Start at BMS Info (1). Press Down to review the packs, counting each BMS serial number once. Compare the count on each inverter with its own installed modules. For a mismatch, check the battery COM chain and group settings under the approved isolation procedure.</p>
-<h2>2 &nbsp; Review alerts on both units</h2>
-<div class="path">Back → Event List → Current Event</div>
-<p>Record the unit, event ID, message and time. For <strong>ID047 · Parallel Fault</strong>, check these items in order.</p>
-<ol>
-<li>Is Parallel control enabled and saved on both units?</li>
-<li>Is there one Master, one Slave and a different address on each?</li>
-<li>After safe isolation, do the Link cable and DIP positions match page 1?</li>
-</ol>
-<p>If unresolved, stop and send SOFAR the alert, both settings screens and photos of the Link ports. Call <a href="tel:1300176327">1300 176 327</a>.</p>
-<h2>3 &nbsp; Record the site test</h2>
-<p>Use the approved site load test. Record grid, PV, battery and load readings before and after a known load change. Investigate unexpected direction or double counting before handover.</p>
-<label>
-<input type="checkbox">Settings and detected battery counts verified on both units</label>
-<label>
-<input type="checkbox">Current events reviewed and outstanding faults resolved</label>
-<label>
-<input type="checkbox">Meter readings and site protection test results recorded</label>
-<table>
-<tr>
-<th>Unit</th>
-<th>Serial / firmware</th>
-<th>Packs seen / fitted</th>
-<th>Events</th>
-</tr>
-<tr>
-<td>Master</td>
-<td>
-</td>
-<td> &nbsp; &nbsp; /</td>
-<td>
-</td>
-</tr>
-<tr>
-<td>Slave</td>
-<td>
-</td>
-<td> &nbsp; &nbsp; /</td>
-<td>
-</td>
-</tr>
-</table>
-<footer>
-<a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=84">BMS and events · p. 84</a> &nbsp; · &nbsp; <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=89">ID047 · p. 89</a> &nbsp; / &nbsp; Review draft · Print to retain checks</footer>
-</section>
-<nav class="return">
-<a href="../index.html#commissioning">← Commissioning</a>
-<a href="../../../index.html">Home</a>
-</nav>
+<header><div class="wrap">
+  <a class="brand" href="../../../index.html">SOFAR <span>Australia</span></a>
+  <a class="home" href="../../../index.html">Home</a>
+</div></header>
+<main class="wrap guide">
+  <nav class="row"><a id="previous" href="../index.html#commissioning">← Commissioning</a><a id="reset" href="#p1">Start again</a></nav>
+  <h1>Parallel commissioning</h1>
+  <small>ESI 3–6K-S1 · Two inverters · Review draft</small>
+  <div class="row"><strong id="stage">Step 1 of 5 · Link ports</strong></div>
+  <progress max="5" value="1" aria-labelledby="stage"></progress>
+  <div id="steps">
+    <section id="p1" data-step="1">
+      <h2>Check the Link ports</h2>
+      <p class="safety">Licensed electricians only. Confirm the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=59">AU site requirements</a> and verify safe isolation before touching connections.</p>
+      <a class="photo" href="dc-parallel.png"><img src="dc-parallel.png" alt="Enlarged Master and Slave Link ports. Open the original DC wiring diagram."></a>
+      <div class="pair"><strong>Master<br>Link Port 0</strong><span>↔</span><strong>Slave<br>Link Port 1</strong></div>
+      <p>Does the parallel cable connect these two ports?</p>
+      <nav class="choices"><a href="#dip">Yes, check DIP switches</a><a href="#cable">No or unsure, show the connection</a></nav>
+    </section>
+    <section id="cable" data-step="1" hidden>
+      <h2>Identify the correct ports</h2>
+      <p>Verify safe isolation first. Follow the labels on the inverter’s parallel connector. Battery Link In and Link Out are separate.</p>
+      <ol><li>Find <b>Link Port 0</b> on the Master.</li><li>Trace the parallel cable to <b>Link Port 1</b> on the Slave.</li><li>For this pair, leave Master Port 1 and Slave Port 0 empty.</li></ol>
+      <p><a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=51">See the numbered connector drawing · Fig. 4-26</a></p>
+      <nav class="choices"><a href="#p1">Recheck the connection</a><a href="#support">My connector looks different</a></nav>
+    </section>
+    <section id="dip" data-step="2" hidden>
+      <h2>Check both DIP switches on each unit</h2>
+      <p>With both units safely isolated, check the switch beside each Link port.</p>
+      <a class="photo" href="dc-parallel.png"><img src="dc-parallel.png" alt="DIP positions on the Master and Slave. Open the full diagram."></a>
+      <table><thead><tr><th>Switch</th><th>Master</th><th>Slave</th></tr></thead>
+      <tbody><tr><th>Port 0</th><td>1 · Cable</td><td>ON · Empty</td></tr>
+      <tr><th>Port 1</th><td>ON · Empty</td><td>1 · Cable</td></tr></tbody></table>
+      <p>Do all four positions match?</p>
+      <nav class="choices"><a href="#p3">Yes, check software settings</a><a href="#termination">No, show DIP settings</a></nav>
+    </section>
+    <section id="termination" data-step="2" hidden>
+      <h2>Set termination at each empty port</h2>
+      <p>Verify safe isolation. Check each switch against the marking on its connector.</p>
+      <div class="wiring-note"><b>Empty port → ON</b><br>Termination enabled.</div>
+      <div class="wiring-note"><b>Connected port → 1</b><br>The position marked 1 turns termination off.</div>
+      <p><a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=59">Check the end switches · Fig. 4-35</a></p>
+      <nav class="choices"><a href="#dip">Recheck all four switches</a><a href="#support">Switch markings differ</a></nav>
+    </section>
+    <section id="p3" data-step="3" hidden>
+      <h2>Is Parallel Control enabled on both units?</h2>
+      <p>Complete the approved pre-start checks and start-up procedure before using the displays.</p>
+      <div class="wiring-note">Back → Advanced Settings → Parallel Settings → <b>Parallel Control</b></div>
+      <p>Check the setting on each display with authorised installer access.</p>
+      <nav class="choices"><a href="#roles">Yes, check roles and addresses</a><a href="#enable">No, enable Parallel Control</a></nav>
+    </section>
+    <section id="enable" data-step="3" hidden>
+      <h2>Enable Parallel Control</h2>
+      <ol><li>Open <b>Advanced Settings → Parallel Settings</b>.</li><li>Select <b>Parallel Control → Enable</b>. Press OK.</li><li>Select <b>Save</b>. Repeat on the other inverter and reopen the menu on both units.</li></ol>
+      <nav class="choices"><a href="#p3">Check both displays again</a><a href="#support">Setting missing or unable to save</a></nav>
+    </section>
+    <section id="roles" data-step="3" hidden>
+      <h2>Check roles and parallel addresses</h2>
+      <p>In Parallel Settings, compare the saved values with this two-unit example.</p>
+      <table><thead><tr><th>Setting</th><th>Master</th><th>Slave</th></tr></thead>
+      <tbody><tr><th>Role</th><td>Leader</td><td>Follower</td></tr>
+      <tr><th>Parallel address</th><td>00</td><td>01</td></tr></tbody></table>
+      <p>Is there one Master and one Slave, each with its own parallel address?</p>
+      <nav class="choices"><a href="#firmware">Yes, check firmware</a><a href="#assign">No, configure both units</a></nav>
+    </section>
+    <section id="assign" data-step="3" hidden>
+      <h2>Assign the Master and Slave</h2>
+      <p>Use <b>Parallel Settings</b>. Leave the monitoring and meter addresses unchanged.</p>
+      <ol><li>On the first inverter select <b>Set Master/Slave → Master</b>. Set Parallel Address to <b>00</b> and save.</li>
+      <li>On the second select <b>Slave</b>. Set Parallel Address to <b>01</b> and save.</li>
+      <li>Reopen Parallel Settings on both displays to verify the saved values.</li></ol>
+      <nav class="choices"><a href="#roles">Recheck roles and addresses</a><a href="#support">Settings will not save</a></nav>
+    </section>
+    <section id="firmware" data-step="4" hidden>
+      <h2>Check firmware compatibility</h2>
+      <p>Record both model numbers and software versions. Confirm the combination with SOFAR or the approved commissioning plan.</p>
+      <p>Are both versions confirmed for this pair?</p>
+      <nav class="choices"><a href="#restart">Yes, proceed to restart</a><a href="#version">Show me where to find the versions</a><a href="#update">SOFAR has requested an update</a><a href="#support">Compatibility is unclear</a></nav>
+    </section>
+    <section id="version" data-step="4" hidden>
+      <h2>Find the software version</h2>
+      <div class="wiring-note">Back → System Information → Inverter Info</div>
+      <p>On each display, note the serial number on the first screen. Press Down to <b>Inverter Info (2)</b> and record <b>Software Version</b>. Label each photo Master or Slave.</p>
+      <nav class="choices"><a href="#firmware">Return to the firmware check</a><a href="#support">Ask SOFAR to confirm versions</a></nav>
+    </section>
+    <section id="update" data-step="4" hidden>
+      <h2>Update the specified inverter</h2>
+      <p>Use only the version and update order confirmed by SOFAR for this pair. The CT meter firmware target does not establish parallel compatibility.</p>
+      <ol><li>In SofarCloud, open <b>Maintenance → Near Field O&amp;M → Discover Devices</b>.</li><li>Match the serial number and pair with the inverter. Select <b>Upgrade → Target Version</b>.</li><li>Confirm the approved version. Keep the connection stable until the app reports the result.</li></ol>
+      <p><a href="../../../assets/videos/sofarcloud-upgrade.mp4">Watch the ESI 5K app demo</a> · Menu locations only.</p>
+      <nav class="choices"><a href="#version">Verify installed versions</a><a href="#support">Update failed or version unavailable</a></nav>
+    </section>
+    <section id="restart" data-step="5" hidden>
+      <h2>Restart the pair</h2>
+      <p>Confirm both units have saved their settings and all updates have finished. Follow the approved shutdown and start-up sequence for this pair.</p>
+      <p class="safety">If the order is unclear, stop and confirm it with SOFAR before switching either unit.</p>
+      <p>Can you read both displays after the restart?</p>
+      <nav class="choices"><a href="#p4">Yes, review current events</a><a href="#support">No display or restart order unclear</a></nav>
+    </section>
+    <section id="p4" data-step="5" hidden>
+      <h2>Review current events</h2>
+      <div class="wiring-note">Back → Event List → Current Event</div>
+      <p>Check both inverters. Record the unit, event ID, message and time for any active alert.</p>
+      <nav class="choices"><a href="#packs">Both running with no alerts</a><a href="#fault">ID047 · Parallel Fault</a><a href="../index.html#alerts" target="_blank" rel="noopener">Another alert · Alert codes ↗</a><a href="#support">Unit offline with no alert</a></nav>
+    </section>
+    <section id="fault" data-step="5" hidden>
+      <h2>ID047 · Parallel Fault</h2>
+      <p>Start with Parallel Control, then verify unique addresses and the communication link. Return to the relevant check below.</p>
+      <nav class="choices"><a href="#p3">Check Parallel Control</a><a href="#roles">Check for duplicate addresses</a><a href="#p1">Inspect Link ports and DIP switches</a><a href="#support">Fault persists after all checks</a></nav>
+    </section>
+    <section id="packs" data-step="5" hidden>
+      <h2>Check battery numbers</h2>
+      <div class="wiring-note">Back → System Information → BMS Info</div>
+      <p>On each inverter, scroll through the packs. Count each BMS serial number once. Does each count match the modules connected to that inverter?</p>
+      <nav class="choices"><a href="#load">Yes, run the load test</a><a href="../index.html#battery-com" target="_blank" rel="noopener">No, check battery cables ↗</a></nav>
+    </section>
+    <section id="load" data-step="5" hidden>
+      <h2>Verify site readings</h2>
+      <p>Using the approved site load test, record grid, PV, battery and load readings before and after a known load change. Check the site total for reversed readings or double counting.</p>
+      <p>Do the readings match the expected change?</p>
+      <nav class="choices"><a href="#complete">Yes, finish the checks</a><a href="../index.html#grid-check" target="_blank" rel="noopener">No, check grid metering ↗</a><a href="../index.html#solar-missing" target="_blank" rel="noopener">Solar generation is missing ↗</a></nav>
+    </section>
+    <section id="complete" data-step="5" hidden>
+      <h2>Parallel checks complete</h2>
+      <p>Record both serial numbers, saved addresses, firmware versions, battery counts and test readings. Complete the required site protection tests and handover records.</p>
+      <nav class="choices"><a href="../index.html#commissioning">Return to Commissioning</a></nav>
+    </section>
+    <section id="support" hidden>
+      <h2>Contact SOFAR</h2>
+      <p>Pause commissioning. Have both model and serial numbers, software versions and photos of the affected settings or alerts ready.</p>
+      <a class="call" href="tel:1300176327">Call SOFAR · 1300 176 327</a>
+    </section>
+    <section id="p2" hidden>
+      <h2>Wiring diagrams</h2>
+      <p>Two ESI 5K-S1-A units shown. Open a diagram to zoom in. Check the approved design for your site.</p>
+      <nav class="choices"><a href="dc-parallel.png">DC coupled · PV strings</a><a href="ac-parallel.jpg">AC coupled · Separate PV inverter</a></nav>
+    </section>
+  </div>
+  <details><summary>Jump to a check or wiring diagram</summary>
+    <nav class="choices"><a href="#p1">1 · Link ports</a><a href="#dip">2 · DIP switches</a><a href="#p3">3 · Software settings</a><a href="#firmware">4 · Firmware</a><a href="#restart">5 · Restart and verify</a><a href="#p2">AC / DC wiring diagrams</a><a href="#support">Contact SOFAR</a></nav>
+  </details>
+</main>
 </body>
 </html>

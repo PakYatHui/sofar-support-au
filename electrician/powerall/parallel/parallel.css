@@ -1,0 +1,25 @@
+.guide { max-width:640px; padding-bottom:36px }
+header .wrap { height:60px }
+.row { display:flex; justify-content:space-between; align-items:center; min-height:44px; font-size:15px; font-weight:600; color:#005bbd }
+.row a { padding:12px 0 }
+h1 { font-size:clamp(23px,5vw,30px); margin:8px 0 }
+small { color:#465e78 }
+progress { display:block; width:100%; height:7px; border:0; background:#deebfa; border-radius:6px; overflow:hidden; margin-bottom:10px; accent-color:#005bbd }
+progress::-webkit-progress-bar { background:#deebfa }
+progress::-webkit-progress-value { background:#005bbd }
+.guide section h2 { font-size:23px }
+.guide section p { line-height:1.45; margin-top:12px }
+.guide section .safety { font-size:15px; padding-left:10px; border-left:3px solid #e69c26 }
+.photo { display:block; overflow:hidden; width:min(100%,340px); margin:16px auto 8px; aspect-ratio:112 / 80; cursor:zoom-in }
+.photo img { display:block; max-width:none; width:850.89%; transform:translate(-20.46%,-17.02%) }
+.pair { display:flex; justify-content:space-around; align-items:center; background:#edf6ff; color:#004792; padding:10px 4px; border-radius:10px; text-align:center; line-height:1.3 }
+.pair span { font-size:25px }
+table { width:100%; border-collapse:collapse; margin:14px 0; font-size:clamp(14px,4vw,17px) }
+td,th { padding:10px 5px; text-align:left; border-bottom:1px solid #d2e3fa }
+thead { background:#edf6ff }
+#steps .choices a:first-child { color:white; background:#005bbd }
+#steps .choices a:first-child::after { color:white }
+#steps .choices a:first-child:hover { background:#004793 }
+#steps .call { display:block; padding:16px }
+details:first-of-type { margin:0; border:0 }
+@media(max-width:420px) { .photo { max-width:245px } .guide .choices a { padding:12px } }
