@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CSIP-AUS Test Failed | SOFAR Australia</title>
+  <title>CSIP Test Failed / DNSP Registration Failed | SOFAR Australia</title>
   <link rel="icon" href="../../assets/icons/sun.svg">
   <link rel="stylesheet" href="../../assets/css/site.css">
   <style>
@@ -16,6 +16,9 @@
     p { font-size:17px; margin:0 0 18px }
     button { font:inherit; font-weight:600; background:white; cursor:pointer; border:0; min-height:48px; padding:10px 0; color:#005bbd }
     article button { display:flex; justify-content:space-between; text-align:left; gap:10px; border:1px solid #bfd6ef; border-radius:12px; padding:14px; width:100%; margin:10px 0 }
+    article { overflow-wrap:anywhere }
+    article button:first-of-type { color:white; background:#005bbd }
+    article button:first-of-type:hover { background:#004793 }
     article button::after { content:"›" }
     button:hover { background:#eff7ff }
     nav { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #dae6f4; margin-top:22px }
@@ -36,11 +39,11 @@
   <a class="home" href="../../">Home</a>
 </div></header>
 <main class="wrap">
-  <a class="back" href="../#technical-escalation">← Technical Escalation</a>
-  <div class="intro"><small>Retailer</small><h1>CSIP-AUS Test Failed</h1></div>
+  <a class="back" href="../index.html">← Retailer topics</a>
+  <div class="intro"><small>Retailer</small><h1>CSIP Test Failed / DNSP Registration Failed</h1></div>
   <article aria-live="polite"></article>
   <nav><button id="prev">← Back</button><button id="reset">Start again</button></nav>
-  <a class="call" href="tel:1300176327">Call SOFAR · 1300 176 327</a>
+  <a class="call" href="tel:1300176327">Call SOFAR · 1300 176 327<br><small>During business hours</small></a>
 </main>
 <template id="toolbar">
   <figure>
@@ -51,64 +54,50 @@
 </template>
 <script>
 const steps = {
-  model: ['Which inverter are you registering?',
-    'Have the full model and serial number ready. You’ll use your SOLARMAN Business account to check the registration.',
-    ['ESI', 'parallel'], ['HYD', 'parallel'], ['Other or unsure', 'identify'],
-    ['I already have a registration result', 'status']],
-  identify: ['Confirm the model',
-    'Check the inverter details in your site records or SOLARMAN. Record the full model and serial number.',
-    ['Model confirmed', 'parallel'], ['Unable to confirm', 'support']],
-  parallel: ['Are the inverters running in parallel?', '',
-    ['Yes', 'master'], ['No, single inverter', 'applications'], ['Unsure', 'verify']],
-  master: ['Confirm the Master inverter',
-    'Match the Master inverter serial number in your site records to the device you are registering in SOLARMAN.',
-    ['Master serial number confirmed', 'applications'], ['Unable to confirm', 'verify']],
-  verify: ['Check your site records',
-    'Confirm the system layout and which device is the Master before submitting a registration.',
-    ['Check the system again', 'parallel'], ['Contact SOFAR', 'support']],
-  applications: ['Open Device registration',
+  update: ['1 · Update the logger and inverter',
+    'Contact SOFAR during business hours to request firmware updates for both the data logger and the inverter. Once SOFAR confirms both updates, register the device in SOLARMAN Business.',
+    ['Both updated · Register device', 'applications'],
+    ['I see CSIP_ENABLE_ERROR', 'feedback'],
+    ['Check an existing registration result', 'status'],
+    ['My CSIP test failed or stalled after registration', 'fail']],
+  applications: ['2 · Open Device registration',
     'Sign in to SOLARMAN Business on the web. Select Applications in the left menu, then Device registration.',
-    ['Start a new registration', 'register'], ['Check an existing result', 'status']],
+    ['Show the Registration button', 'register'], ['Check an existing result', 'status']],
   register: ['Select Registration',
-    'On the Device registration page, select Registration in the top right.',
-    ['Continue to provider selection', 'provider']],
+    'Select Registration in the top right of the Device registration page.',
+    ['Select the provider', 'provider']],
   provider: ['Select the power service provider',
-    'Choose the provider for this site. Complete the required fields in SOLARMAN, check the inverter serial number and submit the registration.',
+    'Choose the network provider for this site. Complete the required fields and check the inverter serial number. For a parallel system, register the Master inverter. Submit the form.',
     ['Submitted · Check status', 'status'], ['Unable to submit', 'support']],
-  status: ['What does Status show?',
-    'Find the latest registration for this device. Check Operation Type, device serial number and time. A Success on a “Log out device” row only confirms logout.',
-    ['Success', 'registered'], ['Failed', 'feedback'], ['Pending or no result', 'pending']],
-  feedback: ['What does Feedback say?',
-    'Open Registration details and check Feedback under the failed device. If it matches the example below, ask SOFAR to update the inverter firmware for DNSP registration.',
-    ['CSIP_ENABLE_ERROR', 'update'], ['Another error or no reason shown', 'support']],
-  update: ['Firmware update required',
-    'For CSIP_ENABLE_ERROR, contact SOFAR and request an inverter firmware update for DNSP registration. Privately send the error screenshot, model, serial number and current firmware version. Once SOFAR confirms the update, retry Device registration and check the new status.',
-    ['Update confirmed · Retry registration', 'applications'], ['How to contact SOFAR', 'support']],
-  pending: ['Check the latest record',
-    'Refresh the Device registration list and check the device serial number and time filters. If the status stays unclear, capture the screen for SOFAR.',
-    ['Check status again', 'status'], ['Contact SOFAR', 'support']],
-  registered: ['Registration succeeded',
-    'For a parallel system, verify the successful record is for the Master inverter. Check the latest CSIP test result separately.',
-    ['Check CSIP test result', 'result'], ['Review the registered device', 'parallel']],
-  result: ['What is the latest CSIP test result?',
-    'Check the result for the registered device after any corrections.',
-    ['Passed', 'pass'], ['Still failing', 'fail'], ['Awaiting a result', 'waiting']],
-  waiting: ['Awaiting the CSIP test result',
-    'Save the registration confirmation and check the test record again when the result is available.',
-    ['Check test result', 'result'], ['Contact SOFAR', 'support']],
-  pass: ['Test passed', 'Save the successful test result and time with the case.'],
-  fail: ['Capture the test failure',
-    'Take a screenshot showing the failed step, full reason, error code and test time. If no reason appears, capture the result screen and mention that the reason was missing.',
-    ['CSIP_ENABLE_ERROR', 'update'], ['Other failure · Contact SOFAR', 'support']],
-  support: ['Send the details to SOFAR',
-    'Send the relevant screenshot privately via WhatsApp or WeChat to your SOFAR support contact. Include the model, firmware version, registration status, test time and Master check if applicable. Hide unrelated personal information.']
+  status: ['What does the registration status show?',
+    'Find the latest registration for the correct serial number. For parallel systems check the Master. A Success on a “Log out device” row only confirms logout.',
+    ['Success · Continue to CSIP test', 'result'], ['Failed · Check Feedback', 'feedback'], ['Pending or no result', 'pending']],
+  feedback: ['Check the registration feedback',
+    'Open Registration details and read Feedback. If it shows CSIP_ENABLE_ERROR, contact SOFAR during business hours for the same logger and inverter firmware updates. Retry registration once both are confirmed.',
+    ['Both updates confirmed · Retry registration', 'applications'], ['Another error or no reason shown', 'support']],
+  pending: ['Wait for registration to succeed',
+    'Refresh Device registration and check the serial number and time filters. Only run the CSIP test once the registration shows Success.',
+    ['Check status again', 'status'], ['Still pending · Contact SOFAR', 'support']],
+  result: ['3 · Run the CSIP test',
+    'Once the registration shows Success, run the CSIP test for that device. What happened?',
+    ['Passed', 'pass'], ['Failed or stuck at a step', 'fail'], ['Awaiting a result', 'waiting']],
+  waiting: ['Waiting for the CSIP result',
+    'Keep the registration confirmation and check the test record again. If the test stalls, capture the step where it stopped.',
+    ['Check the result', 'result'], ['The test is stuck', 'fail']],
+  pass: ['CSIP test passed', 'Save the successful registration and test result with the site records.'],
+  fail: ['Send SOFAR the failing reason',
+    'During business hours, send SOFAR a screenshot of the failed or stalled step by WhatsApp or WeChat. Include the exact failing reason, any error code and the test time. If no reason appears, tell us which step stopped. Hide unrelated customer details.',
+    ['Review the test result', 'result'], ['Registration showed CSIP_ENABLE_ERROR', 'feedback']],
+  support: ['Send the registration details to SOFAR',
+    'During business hours, send SOFAR the registration status and full Feedback message privately by WhatsApp or WeChat. Include the device model and time of the attempt. Hide unrelated customer details.',
+    ['Return to registration status', 'status']]
 };
 const screenshots = {
   feedback: ['csip-enable-error.png', 'SOLARMAN Feedback showing CSIP_ENABLE_ERROR'],
   applications: ['solarman-applications.png', 'Applications and Device registration highlighted in SOLARMAN Business'],
   provider: ['solarman-provider.png', 'Power service provider selection in the Register form']
 };
-const historySteps = ['model'];
+const historySteps = ['update'];
 const article = document.querySelector('article');
 const prev = document.querySelector('#prev');
 function render(moveFocus = true){

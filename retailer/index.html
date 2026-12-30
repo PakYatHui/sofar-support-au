@@ -16,7 +16,7 @@
     <a href="#warranty">Warranty<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     <a href="#rma-process">RMA Process<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     <a href="#product-documents">Product Documents<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    <a href="#technical-escalation">Technical Escalation<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a href="./csip-test-failed/index.html">CSIP Test Failed / DNSP Registration Failed<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </nav>
   <section class="detail" id="warranty" tabindex="-1">
     <h2>Warranty</h2>
@@ -33,12 +33,14 @@
     <p>Support information for this topic is coming soon.</p>
     <a class="back" href="./">Back to Retailer topics</a>
   </section>
-  <section class="detail" id="technical-escalation" tabindex="-1">
-    <h2>Technical Escalation</h2>
-    <p>Choose the issue you need help with.</p>
-    <a class="back" href="./csip-test-failed/">CSIP-AUS Test Failed →</a>
-    <a class="back" href="./">Back to Retailer topics</a>
-  </section>
+  <script>
+    // Keep existing links to the former retailer topic working.
+    function openRegistrationGuide() {
+      if (location.hash === '#technical-escalation') location.replace('./csip-test-failed/index.html');
+    }
+    openRegistrationGuide();
+    window.addEventListener('hashchange', openRegistrationGuide);
+  </script>
   <script src="../assets/js/topic.js"></script>
 </main>
 <footer class="wrap">SOFAR Australia &nbsp; / &nbsp; Technical Support Centre</footer>
