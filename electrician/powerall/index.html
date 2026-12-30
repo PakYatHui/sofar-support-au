@@ -342,25 +342,53 @@
   </section>
   <section id="alerts" data-group="alerts" hidden>
     <h2 tabindex="-1">Alert codes</h2>
-    <p>Match the full message in the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=84">Event List · PDF p. 84</a>.</p>
+    <h3>Find the alert code</h3>
+    <ol>
+      <li>On the inverter, press <strong>Back</strong> to open the main menu.</li>
+      <li>Use <strong>Up / Down</strong> to select <strong>Event List</strong>. Press <strong>OK (Enter)</strong>.</li>
+      <li>Select <strong>1. Current Event</strong> and press <strong>OK</strong> to view the alert details.</li>
+    </ol>
+    <p>Read the event ID and message. If the display shows <strong>ID001</strong>, for example, open <strong>001</strong> below. Note the event time for support.</p>
     <details>
       <summary>001 · Grid overvoltage</summary>
       <p>Record the grid voltage shown, the event time and whether it repeats. Check the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=88">grid fault table · PDF p. 88</a>. Refer recurring events to technical support with the readings and site details.</p>
     </details>
     <details>
       <summary>045 · CT fault</summary>
-      <p>Identify the installed CT arrangement and compare it with the <a href="#wiring-diagrams">matching drawing</a>. Check the exact event against the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=89">CT fault entry · PDF p. 89</a>. If the installation differs, confirm the design with support before changing connections.</p>
+      <ol>
+        <li>Verify safe isolation before touching wiring. Check what is connected to inverter COM <strong>pins 18 (CT+) and 19 (CT−)</strong>.</li>
+        <li><strong>Direct CT fitted?</strong> Check both leads are secure and the CT arrow points towards the grid. If the pins are empty, check whether the <a href="#wiring-diagrams">site layout</a> requires a direct CT.</li>
+        <li><strong>Meter leads on 18 and 19?</strong> This can trigger a CT fault. The meter’s RS485 leads belong on <strong>6 (MET-A) and 7 (MET-B)</strong>. Check the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=50">COM pin assignments</a>.</li>
+      </ol>
+      <p>If ID045 persists, <a href="#support">contact SOFAR</a> with photos of the COM connector and CT direction.</p>
     </details>
     <nav class="choices" aria-label="Parallel fault troubleshooting">
       <a href="parallel/index.html#fault">047 · Parallel Fault</a>
     </nav>
     <details>
       <summary>105 · Meter communication</summary>
-      <p>Confirm which meter is installed. Check whether the meter has readings and whether the inverter reports them. Compare the configured meter type with the site design. <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=91">Meter fault entry · PDF p. 91</a></p>
+      <ol>
+        <li>Verify safe isolation before touching wiring. Check that direct CT leads are not connected to <strong>pins 6 and 7</strong>. These are for meter RS485 A and B. A direct CT uses <strong>18 and 19</strong>.</li>
+        <li>Confirm the inverter is configured for the installed sensor. A <strong>direct grid CT</strong> has no meter address. If a meter is fitted, check that it is enabled and displaying readings.</li>
+        <li>Check each fitted meter’s address. Use <strong>001 for the grid meter</strong> and <strong>002 for a separate PV meter</strong>.</li>
+      </ol>
+      <p><a href="#meter-settings">Check PV meter settings</a> · <a href="#wiring-diagrams">Compare wiring diagrams</a></p>
     </details>
     <details>
       <summary>182 · BMS Short</summary>
-      <p>If the message says BMS Short, stop commissioning and contact SOFAR with the battery model, exact alarm and event time. <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=94">Battery alarm table · PDF p. 94</a></p>
+      <p class="wiring-note update-note"><strong>Short-circuit alarm. Stop commissioning.</strong> Follow the approved shutdown procedure and leave the system powered off for two hours. If the fault persists or damage is suspected, keep the system off and <a href="#support">contact SOFAR</a>.</p>
+      <p>Verify safe isolation before inspecting all battery power and communication wiring. Check polarity, connectors, cable damage, the COM chain and termination against the <a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=37">battery diagrams on pages 37–38</a>.</p>
+      <p>Do not power up to clear a suspected short. Only proceed once SOFAR confirms it is safe to restore power and requests a battery firmware update.</p>
+      <details>
+        <summary>SOFAR-approved battery update and restart</summary>
+        <ol>
+          <li>In SofarCloud, open <strong>Maintenance → Near Field O&amp;M → Discover Devices</strong>. Select the inverter by serial number and pair via Bluetooth.</li>
+          <li>Open <strong>Device Tree</strong> and select the affected battery or BMS. Verify the battery identity before selecting <strong>Upgrade</strong>.</li>
+          <li>Use the battery firmware version specified by SOFAR. Stay connected until the app confirms success. If the update fails, stop and contact SOFAR.</li>
+          <li>Follow the approved restart sequence for the entire battery system. Check <strong>Event List → Current Event</strong> again. If ID182 returns, shut down safely and contact SOFAR.</li>
+        </ol>
+      </details>
+      <p><a href="https://www.sofarsolar.com/upload/file/20260316/1773653907482011378.pdf#page=94">ID182 · Battery alarm table · PDF p. 94</a></p>
     </details>
   </section>
   </div>
